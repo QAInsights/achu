@@ -1,0 +1,153 @@
+/* Shared styles for trust anchor pages (/about, /contact, /privacy) and /404 */
+
+.subpage-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 112px 24px 40px;
+}
+
+.subpage-hero {
+  padding-top: 0;
+  padding-bottom: 32px;
+}
+
+.subpage-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.18;
+  margin-bottom: 16px;
+}
+
+.subpage-lead {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  max-width: 68ch;
+  line-height: 1.7;
+}
+
+.subpage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--text-tertiary);
+}
+
+.subpage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.subpage-content {
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.subpage-card {
+  padding: 28px 32px;
+  border-radius: var(--radius-md);
+}
+
+.subpage-card h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.subpage-card h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.subpage-card p {
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+.subpage-card p:last-child {
+  margin-bottom: 0;
+}
+
+.subpage-card a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.subpage-card a:hover {
+  color: var(--accent-hover);
+}
+
+.subpage-card code {
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: var(--text-primary);
+}
+
+.subpage-list {
+  margin: 8px 0 12px 20px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.subpage-list li {
+  margin-bottom: 8px;
+}
+
+.subpage-table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.subpage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.subpage-table th,
+.subpage-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.subpage-table th {
+  color: var(--text-primary);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.subpage-table td {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .subpage-main {
+    padding: 92px 16px 24px;
+  }
+
+  .subpage-card {
+    padding: 22px 20px;
+  }
+
+  .navbar .nav-menu {
+    gap: 18px;
+  }
+}

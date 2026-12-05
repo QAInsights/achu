@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About achu - Free Open-Source Screenshot Beautifier by QAInsights</title>
+  <meta name="description" content="Learn about achu, the free MIT open-source screenshot beautifier for Windows, macOS, and Linux created by NaveenKumar Namachivayam and QAInsights.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.achu.app/about">
+  <link rel="alternate" type="text/markdown" href="https://www.achu.app/about" title="Markdown version of About achu">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="achu">
+  <meta property="og:url" content="https://www.achu.app/about">
+  <meta property="og:title" content="About achu - Free Open-Source Screenshot Beautifier">
+  <meta property="og:description" content="Built by QAInsights (NaveenKumar Namachivayam). Local-first screenshot beautification, privacy redaction, OCR, Code Studio, and AI GitHub issue drafting under the MIT License.">
+  <meta property="og:image" content="https://www.achu.app/assets/gallery.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <meta name="theme-color" content="#b2ff59">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/subpage.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "url": "https://www.achu.app/about",
+    "name": "About achu",
+    "description": "About achu and its publisher QAInsights (NaveenKumar Namachivayam).",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "QAInsights",
+      "url": "https://qainsights.com",
+      "founder": {
+        "@type": "Person",
+        "name": "NaveenKumar Namachivayam"
+      },
+      "sameAs": [
+        "https://github.com/QAInsights/achu",
+        "https://qainsights.com",
+        "https://buymeacoffee.com/qainsights"
+      ]
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <div class="ambient-glow-wrapper" aria-hidden="true">
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="/" class="brand" aria-label="achu Homepage">
+        <img class="brand-logo" src="/assets/logo.svg" alt="achu Logo" width="32" height="32" />
+        <span class="brand-name">achu</span>
+      </a>
+      <nav class="nav-menu" role="navigation">
+        <a href="/#install" class="nav-link">Install</a>
+        <a href="/#features" class="nav-link">Features</a>
+        <a href="/about" class="nav-link" aria-current="page">About</a>
+        <a href="/contact" class="nav-link">Contact</a>
+        <a href="/privacy" class="nav-link">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <section class="subpage-hero">
+      <span class="section-tag">About</span>
+      <h1 class="subpage-title">About achu</h1>
+      <p class="subpage-lead">
+        <strong>achu</strong> (அச்சு, meaning &ldquo;print&rdquo; or &ldquo;mold&rdquo; in Tamil) is a free, MIT-licensed desktop application for Windows, macOS, and Linux that turns raw screenshots and code snippets into clean, share-ready visual assets while keeping your files local by default.
+      </p>
+    </section>
+
+    <section class="subpage-content">
+      <article class="subpage-card glass-panel">
+        <h2>Why we built achu</h2>
+        <p>
+          Developers, QA engineers, and technical writers share screenshots every day in bug reports, documentation, release notes, and social announcements. Most polished screenshot beautifiers are paid, closed-source, or restricted to macOS.
+        </p>
+        <p>
+          achu was created to give Windows, macOS, and Linux users a fast, open-source alternative with no subscription wall and no forced cloud uploads. Every core workflow&mdash;canvas framing, mesh gradients, annotations, local gallery management, Tesseract WASM OCR, and on-device secret redaction&mdash;runs locally on your machine.
+        </p>
+      </article>
+
+      <article class="subpage-card glass-panel">
+        <h2>Who builds and maintains achu</h2>
+        <p>
+          achu is created and maintained by <strong>NaveenKumar Namachivayam</strong> under <a href="https://qainsights.com" target="_blank" rel="noopener noreferrer">QAInsights</a>, an independent software engineering and performance testing community and toolmaker.
+        </p>
+        <p>
+          The complete source code, issue tracker, release artifacts, and build history are publicly auditable on GitHub at <a href="https://github.com/QAInsights/achu" target="_blank" rel="noopener noreferrer">github.com/QAInsights/achu</a> under the MIT License.
+        </p>
+      </article>
+
+      <article class="subpage-card glass-panel">
+        <h2>Core design principles</h2>
+        <ul class="subpage-list">
+          <li><strong>Local-first privacy:</strong> Screenshots, OCR text extraction, and Smart Privacy Guard redaction execute in-process on your device. External AI APIs (OpenAI, Gemini, Claude) and GitHub are only contacted when you supply your own credentials and explicitly trigger the Issue Agent; local Ollama models work fully offline.</li>
+          <li><strong>Cross-platform parity:</strong> Packaged for Windows (portable EXE and AppX), macOS (universal DMG/zip), and Linux (AppImage and .deb).</li>
+          <li><strong>Transparent telemetry:</strong> Optional anonymous daily usage counts help prioritize features and can be disabled at any time in Settings or via <code>DO_NOT_TRACK=1</code>. See our <a href="/privacy">Privacy Policy</a> for exact details.</li>
+          <li><strong>Honest capabilities:</strong> achu focuses on beautification, privacy redaction, Code Studio, platform burst packs, and AI bug reports. It does not currently aim to replace dedicated screen recorders or scrolling capture tools.</li>
+        </ul>
+      </article>
+
+      <article class="subpage-card glass-panel">
+        <h2>QAInsights ecosystem</h2>
+        <p>
+          achu is part of the broader QAInsights suite of developer and testing tools, alongside <a href="https://qainsights.com" target="_blank" rel="noopener noreferrer">qainsights.com</a>, <a href="https://dosa.dev" target="_blank" rel="noopener noreferrer">dosa.dev</a>, <a href="https://jmeter.ai" target="_blank" rel="noopener noreferrer">jmeter.ai</a>, and <a href="https://iamspeed.dev" target="_blank" rel="noopener noreferrer">iamspeed.dev</a>.
+        </p>
+        <p>
+          Have feedback, a bug report, or a partnership inquiry? Visit our <a href="/contact">Contact page</a> or open an issue on <a href="https://github.com/QAInsights/achu/issues" target="_blank" rel="noopener noreferrer">GitHub</a>.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <a href="/" class="brand" aria-label="achu Homepage">
+          <img class="brand-logo" src="/assets/logo.svg" alt="achu Logo" width="24" height="24" />
+          <span class="brand-name">achu</span>
+        </a>
+        <p class="footer-desc">Free open-source screenshot beautifier for Windows, macOS, and Linux.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about" class="footer-link">About</a>
+        <a href="/contact" class="footer-link">Contact</a>
+        <a href="/privacy" class="footer-link">Privacy</a>
+        <a href="https://github.com/QAInsights/achu" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="https://buymeacoffee.com/qainsights" target="_blank" rel="noopener noreferrer" class="footer-link">Buy Me a Coffee</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 achu. Released under the MIT License.</span>
+      <span class="footer-meaning">achu (அச்சு) means 'print' or 'mold' in Tamil.</span>
+    </div>
+  </footer>
+</body>
+
+</html>

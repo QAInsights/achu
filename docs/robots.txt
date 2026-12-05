@@ -2,13 +2,17 @@ User-agent: *
 Allow: /
 
 # Primary crawl targets
-# https://achu.app/
-# https://achu.app/#compare
-# https://achu.app/#faq
+# https://www.achu.app/
+# https://www.achu.app/about
+# https://www.achu.app/contact
+# https://www.achu.app/privacy
+# https://www.achu.app/#compare
+# https://www.achu.app/#faq
 
 # LLM / AI context files (llms.txt standard)
-# https://achu.app/llms.txt
-# https://achu.app/llms-full.txt
+# https://www.achu.app/llms.txt
+# https://www.achu.app/llms-full.txt
+# https://www.achu.app/agent-instructions.md
 
 User-agent: GPTBot
 Allow: /
@@ -37,4 +41,4 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://achu.app/sitemap.xml
+Sitemap: https://www.achu.app/sitemap.xml

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "^/$",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)[Tt][Ee][Xx][Tt]/[Mm][Aa][Rr][Kk][Dd][Oo][Ww][Nn](.*)"
+        }
+      ],
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      },
+      "dest": "/index.md"
+    },
+    {
+      "src": "^/$",
+      "headers": {
+        "Vary": "Accept"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/about/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)[Tt][Ee][Xx][Tt]/[Mm][Aa][Rr][Kk][Dd][Oo][Ww][Nn](.*)"
+        }
+      ],
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      },
+      "dest": "/about.md"
+    },
+    {
+      "src": "^/about/?$",
+      "headers": {
+        "Vary": "Accept"
+      },
+      "dest": "/about.html"
+    },
+    {
+      "src": "^/contact/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)[Tt][Ee][Xx][Tt]/[Mm][Aa][Rr][Kk][Dd][Oo][Ww][Nn](.*)"
+        }
+      ],
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      },
+      "dest": "/contact.md"
+    },
+    {
+      "src": "^/contact/?$",
+      "headers": {
+        "Vary": "Accept"
+      },
+      "dest": "/contact.html"
+    },
+    {
+      "src": "^/privacy/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)[Tt][Ee][Xx][Tt]/[Mm][Aa][Rr][Kk][Dd][Oo][Ww][Nn](.*)"
+        }
+      ],
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      },
+      "dest": "/privacy.md"
+    },
+    {
+      "src": "^/privacy/?$",
+      "headers": {
+        "Vary": "Accept"
+      },
+      "dest": "/privacy.html"
+    },
+    {
+      "src": "^/(index|about|contact|privacy|404|agent-instructions)\\.md$",
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/.*",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)[Tt][Ee][Xx][Tt]/[Mm][Aa][Rr][Kk][Dd][Oo][Ww][Nn](.*)"
+        }
+      ],
+      "status": 404,
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      },
+      "dest": "/404.md"
+    },
+    {
+      "src": "/.*",
+      "status": 404,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Vary": "Accept"
+      },
+      "dest": "/404.html"
+    }
+  ]
+}

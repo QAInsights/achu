@@ -38,6 +38,7 @@ Thumbs.db
 !README.md
 !telemetry-worker/README.md
 !PRIVACY.md
+!docs/*.md
 .aider*
 .qwen/settings.json
 .qwen/settings.json.orig
