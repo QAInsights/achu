@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - achu</title>
+  <meta name="description" content="Privacy Policy for achu desktop app and www.achu.app by QAInsights. Core screenshot beautification, OCR, and privacy redaction run locally on your device.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.achu.app/privacy">
+  <link rel="alternate" type="text/markdown" href="https://www.achu.app/privacy" title="Markdown version of achu Privacy Policy">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="achu">
+  <meta property="og:url" content="https://www.achu.app/privacy">
+  <meta property="og:title" content="Privacy Policy - achu">
+  <meta property="og:description" content="How achu handles local data, OS-encrypted credentials, optional anonymous usage statistics, and opt-in third-party AI integrations.">
+  <meta property="og:image" content="https://www.achu.app/assets/gallery.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+  <meta name="theme-color" content="#b2ff59">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/subpage.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://www.achu.app/privacy",
+    "name": "achu Privacy Policy",
+    "description": "Privacy Policy for the achu desktop application and www.achu.app website, published by QAInsights (NaveenKumar Namachivayam).",
+    "publisher": {
+      "@type": "Organization",
+      "name": "QAInsights",
+      "url": "https://qainsights.com"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <div class="ambient-glow-wrapper" aria-hidden="true">
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="/" class="brand" aria-label="achu Homepage">
+        <img class="brand-logo" src="/assets/logo.svg" alt="achu Logo" width="32" height="32" />
+        <span class="brand-name">achu</span>
+      </a>
+      <nav class="nav-menu" role="navigation">
+        <a href="/#install" class="nav-link">Install</a>
+        <a href="/#features" class="nav-link">Features</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="/contact" class="nav-link">Contact</a>
+        <a href="/privacy" class="nav-link" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <section class="subpage-hero">
+      <span class="section-tag">Privacy</span>
+      <h1 class="subpage-title">Privacy Policy</h1>
+      <p class="subpage-lead">
+        achu is a local-first desktop screenshot beautification utility published by <strong>QAInsights (NaveenKumar Namachivayam)</strong>. Core functionality runs locally on your machine.
+      </p>
+      <div class="subpage-meta">
+        <span>Effective Date: June 7, 2026</span>
+        <span>Last Updated: December 4, 2026</span>
+        <span>Contact: <a href="mailto:catch.nkn@gmail.com">catch.nkn@gmail.com</a></span>
+      </div>
+    </section>
+
+    <section class="subpage-content">
+      <article class="subpage-card glass-panel">
+        <h2>Overview</h2>
+        <p>
+          This policy explains what data is collected by the <strong>achu</strong> desktop application and the <strong>www.achu.app</strong> website, how it is used, and the choices available to you. Core desktop features run locally. achu sends anonymous daily usage statistics to QAInsights by default, which you can disable in Settings. Optional third-party AI and GitHub integrations send data only when you configure and explicitly use them.
+        </p>
+      </article>
+
+      <article class="subpage-card glass-panel">
+        <h2>What We Do Not Collect</h2>
+        <p>
+          Except for the anonymous usage statistics described below and transient IP processing for rate limiting, the achu desktop app does not persist or share:
+        </p>
+        <ul class="subpage-list">
+          <li>Screenshots or images you load into the application</li>
+          <li>Text extracted by the local OCR feature</li>
+          <li>Personally identifiable information (PII) or sensitive data detected by Smart Privacy Guard</li>
+          <li>Crash reports</li>
+          <li>Device identifiers or hardware fingerprints</li>
+          <li>IP addresses (used transiently for rate limiting, never stored)</li>
+        </ul>
+      </article>
+
+      <article class="subpage-card glass-panel">
+        <h2>Data Stored Locally on Your Device</h2>
+        <p>
+          Credentials and preferences are stored locally on your machine. Sensitive tokens are encrypted at rest using the operating system&rsquo;s native cryptography (such as Windows DPAPI via Electron <code>safeStorage</code>) and are never sent to QAInsights servers.
+        </p>
+        <div class="subpage-table-wrap">
+          <table class="subpage-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Storage Location</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AI provider API keys (OpenAI, Gemini, Claude)</td>
+                <td>Encrypted via OS native storage (<code>safeStorage</code>)</td>
+                <td>Authenticating optional AI Issue Agent features</td>
+              </tr>
+              <tr>
+                <td>GitHub personal access token</td>
+                <td>Encrypted via OS native storage (<code>safeStorage</code>)</td>
+                <td>Pushing user-approved issue reports to GitHub</td>
+              </tr>
+              <tr>
+                <td>App preferences &amp; gallery files</td>
+                <td>Local app data directory &amp; user-chosen gallery folder</td>
+                <td>Restoring configuration and managing local screenshots</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="subpage-card glass-panel">
+        <h2>Anonymous Usage Statistics</h2>
+        <p>
+          Anonymous usage statistics are on by default. Once per day, achu sends a ping to <code>telemetry.achu.app</code> (hosted on Cloudflare Workers and D1, operated by QAInsights) containing a random install ID, app version, Electron version, operating system, CPU architecture, distribution channel, UI locale, first-run flag, and aggregate feature usage counts. Cloudflare derives country from request metadata; achu does not send your country itself.
+        </p>
+        <p>
+          The telemetry ping never contains screenshots, images, OCR text, AI prompts, file paths, gallery names, API keys, GitHub tokens, or repository names.
+        </p>
+        <p>
+          <strong>Opt out anytime:</strong> Turn off <strong>Share Anonymous Usage Stats</strong> in <strong>Settings &rarr; General</strong>, or set <code>DO_NOT_TRACK=1</code> or <code>ACHU_TELEMETRY=0</code>. Turning telemetry off deletes unsent feature counters. Development builds never send telemetry.
+        </p>
+      </article>
+
+      <article class="subpage-card glass-panel">
+        <h2>Optional Third-Party Integrations &amp; Website Analytics</h2>
+        <h3>AI Vision Providers &amp; GitHub</h3>
+        <p>
+          Optional integrations require you to supply your own credentials and only transmit data when you explicitly invoke them. Supported providers are OpenAI, Google Gemini, Anthropic Claude, GitHub, and <strong>Ollama</strong> (which runs 100% offline with zero data leaving your device).
+        </p>
+        <h3>Website (www.achu.app)</h3>
+        <p>
+          The marketing website at <code>www.achu.app</code> uses Google Analytics (<code>gtag.js</code>) to understand aggregate page visits and download interest. You can block website analytics using standard browser privacy controls or content blockers without affecting your ability to download or use achu.
+        </p>
+      </article>
+
+      <article class="subpage-card glass-panel">
+        <h2>Local Processing, Children&rsquo;s Privacy &amp; Contact</h2>
+        <p>
+          Smart Privacy Guard, OCR Text Grabber (Tesseract WASM), canvas beautification, and annotations execute exclusively on your device. achu is not directed at children under 13, and we do not knowingly collect personal information from children.
+        </p>
+        <p>
+          Questions or privacy requests? Contact <strong>NaveenKumar Namachivayam</strong> at <a href="mailto:catch.nkn@gmail.com">catch.nkn@gmail.com</a> or visit our <a href="/contact">Contact page</a>. The canonical repository copy is maintained at <a href="https://github.com/QAInsights/achu/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">PRIVACY.md on GitHub</a>.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <a href="/" class="brand" aria-label="achu Homepage">
+          <img class="brand-logo" src="/assets/logo.svg" alt="achu Logo" width="24" height="24" />
+          <span class="brand-name">achu</span>
+        </a>
+        <p class="footer-desc">Free open-source screenshot beautifier for Windows, macOS, and Linux.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about" class="footer-link">About</a>
+        <a href="/contact" class="footer-link">Contact</a>
+        <a href="/privacy" class="footer-link">Privacy</a>
+        <a href="https://github.com/QAInsights/achu" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="https://buymeacoffee.com/qainsights" target="_blank" rel="noopener noreferrer" class="footer-link">Buy Me a Coffee</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 achu. Released under the MIT License.</span>
+      <span class="footer-meaning">achu (அச்சு) means 'print' or 'mold' in Tamil.</span>
+    </div>
+  </footer>
+</body>
+
+</html>
