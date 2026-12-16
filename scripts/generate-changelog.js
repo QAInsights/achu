@@ -132,9 +132,7 @@ function buildEntries(releases) {
       groups: groupItems(items),
     };
   });
-  const latest = releases[0].tag_name;
-  const unreleased = groupItems(changesBetween(latest, 'origin/main', prTitles));
-  return { entries: entries.reverse(), unreleased, latest };
+  return { entries: entries.reverse(), latest: releases[0].tag_name };
 }
 
 function itemLinkHtml(item) {
@@ -165,7 +163,7 @@ function groupsMd(groups, emptyText) {
 const MAINTENANCE_TEXT = 'Maintenance release with build, packaging and internal improvements.';
 const INITIAL_TEXT = 'The first public release of achu.';
 
-function renderHtml({ entries, unreleased, latest }) {
+function renderHtml({ entries, latest }) {
   const months = [];
   for (const e of entries) {
     const label = monthFmt.format(e.date);
@@ -192,15 +190,6 @@ ${body}        <p class="changelog-links"><a href="${e.url}" target="_blank" rel
       </article>`;
   }).join('\n');
 
-  const unreleasedCard = unreleased.length ? `
-      <article class="subpage-card glass-panel changelog-entry changelog-unreleased" id="unreleased">
-        <header class="changelog-entry-header">
-          <h3 class="changelog-version"><a href="#unreleased">Unreleased</a></h3>
-          <div class="changelog-meta"><span class="changelog-badge">Coming in the next release</span></div>
-        </header>
-${groupsHtml(unreleased, '')}        <p class="changelog-links"><a href="${REPO_URL}/compare/${latest}...main" target="_blank" rel="noopener noreferrer">Compare with ${latest}</a></p>
-      </article>
-` : '';
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -290,7 +279,7 @@ ${months.map((m) => `        <a href="#${m.id}">${m.label}</a>`).join('\n')}
     </section>
 
     <section class="subpage-content changelog">
-${unreleasedCard}${cards}
+${cards}
     </section>
   </main>
 
@@ -323,7 +312,7 @@ ${unreleasedCard}${cards}
 `;
 }
 
-function renderMd({ entries, unreleased, latest }) {
+function renderMd({ entries, latest }) {
   const lines = [
     '# achu Changelog',
     '',
@@ -332,9 +321,6 @@ function renderMd({ entries, unreleased, latest }) {
     `Every achu release, newest first. Latest release: **${latest}** (${dateFmt.format(entries[0].date)}). Downloads: ${REPO_URL}/releases`,
     '',
   ];
-  if (unreleased.length) {
-    lines.push('## Unreleased', '', 'Merged into `main` and coming in the next release.', '', groupsMd(unreleased, ''));
-  }
   for (const e of entries) {
     lines.push(`## ${e.tag}${e.name ? ` - ${e.name}` : ''} (${dateFmt.format(e.date)})`, '');
     lines.push(e.initial ? `${INITIAL_TEXT}\n` : groupsMd(e.groups, MAINTENANCE_TEXT));
