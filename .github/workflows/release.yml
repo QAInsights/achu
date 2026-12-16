@@ -119,3 +119,37 @@ jobs:
           files: artifacts/*
           generate_release_notes: true
           fail_on_unmatched_files: true
+
+  changelog:
+    name: Update site changelog
+    needs: [version, release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main with tags
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Generate changelog
+        run: node scripts/generate-changelog.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet -- docs/changelog.html docs/changelog.md; then
+            echo "Changelog already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/changelog.html docs/changelog.md
+          git commit -m "docs(site): update changelog for v${{ needs.version.outputs.version }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
