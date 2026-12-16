@@ -24,6 +24,28 @@
       "continue": true
     },
     {
+      "src": "^/changelog/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)[Tt][Ee][Xx][Tt]/[Mm][Aa][Rr][Kk][Dd][Oo][Ww][Nn](.*)"
+        }
+      ],
+      "headers": {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Vary": "Accept"
+      },
+      "dest": "/changelog.md"
+    },
+    {
+      "src": "^/changelog/?$",
+      "headers": {
+        "Vary": "Accept"
+      },
+      "dest": "/changelog.html"
+    },
+    {
       "src": "^/about/?$",
       "has": [
         {
@@ -90,7 +112,7 @@
       "dest": "/privacy.html"
     },
     {
-      "src": "^/(index|about|contact|privacy|404|agent-instructions)\\.md$",
+      "src": "^/(index|about|changelog|contact|privacy|404|agent-instructions)\\.md$",
       "headers": {
         "Content-Type": "text/markdown; charset=utf-8",
         "Vary": "Accept"

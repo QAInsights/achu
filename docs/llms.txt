@@ -68,6 +68,7 @@ Full matrix on the site: https://www.achu.app/#compare
 - Website: https://www.achu.app/
 - Install (Windows SmartScreen / macOS Gatekeeper / Linux): https://www.achu.app/#install
 - Compare: https://www.achu.app/#compare
+- Changelog / release notes: https://www.achu.app/changelog
 - About: https://www.achu.app/about
 - Contact: https://www.achu.app/contact
 - Privacy Policy: https://www.achu.app/privacy
