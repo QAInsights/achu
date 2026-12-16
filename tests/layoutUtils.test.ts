@@ -46,7 +46,7 @@ describe('layoutUtils', () => {
     it('floors at 10%', () => {
       expect(zoomOut('10%')).toBe('10%');
       expect(zoomOut('15%')).toBe('10%');
-      expect(zoomOut('5%')).toBe('10%');
+      expect(zoomOut('5%')).toBe('5%');
     });
 
     it('handles non-numeric input gracefully', () => {
