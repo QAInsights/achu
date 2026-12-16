@@ -89,6 +89,28 @@ describe('PresetSelector', () => {
     expect(children[2]).toHaveTextContent('All presets');
   });
 
+  it('resyncs favorites from storage when reopened after defaults are cleared', () => {
+    localStorage.setItem('snapframe-user-defaults', JSON.stringify({
+      favoritePresets: ['YouTube - Video Thumbnail'],
+    }));
+    render(<PresetSelector />);
+    const trigger = screen.getByText('Select platform preset...');
+
+    fireEvent.click(trigger);
+    expect(screen.getByText('Favorites')).toBeInTheDocument();
+    fireEvent.click(trigger);
+    localStorage.clear();
+    fireEvent.click(trigger);
+
+    expect(screen.queryByText('Favorites')).not.toBeInTheDocument();
+    const row = screen.getByText('Video Thumbnail').closest('.preset-item');
+    expect(row).not.toBeNull();
+    fireEvent.click(within(row as HTMLElement).getByRole('button', { name: 'Add to favorites' }));
+
+    expect(screen.getByText('Favorites')).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('snapframe-user-defaults')!).favoritePresets).toContain('YouTube - Video Thumbnail');
+  });
+
   it('removes the section labels when the last favorite is removed', () => {
     localStorage.setItem('snapframe-user-defaults', JSON.stringify({
       favoritePresets: ['YouTube - Video Thumbnail'],

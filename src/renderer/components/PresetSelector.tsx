@@ -183,6 +183,7 @@ export default function PresetSelector() {
         className={`preset-selector-trigger ${isOpen ? 'open' : ''} ${activePreset ? 'has-value' : ''}`}
         onClick={() => {
           calcPos(); // sync: posRef is updated before setIsOpen re-render
+          if (!isOpen) setFavorites(getFavoritePresetKeys());
           setIsOpen((v) => !v);
         }}
       >
