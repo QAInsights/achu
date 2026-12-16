@@ -270,7 +270,7 @@ ${body}        <p class="changelog-links"><a href="${e.url}" target="_blank" rel
         <span>${entries.length} releases</span>
       </div>
       <div class="subpage-actions">
-        <a href="${REPO_URL}/releases/latest" class="btn-primary" target="_blank" rel="noopener noreferrer">Download ${latest}</a>
+        <a href="${REPO_URL}/releases/tag/${latest}" class="btn-primary" target="_blank" rel="noopener noreferrer">Download ${latest}</a>
         <a href="${REPO_URL}/releases" class="btn-secondary" target="_blank" rel="noopener noreferrer">All releases on GitHub</a>
       </div>
       <nav class="changelog-months" aria-label="Jump to month">
