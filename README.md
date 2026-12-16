@@ -128,7 +128,7 @@ Right-click an annotation and choose **Reset Rotation** to straighten it without
 ## 🚀 Getting Started
 
 ### Prerequisites
-* **Node.js** 22.12.0 or higher
+* **Node.js** 22.13+ (or 24+)
 * **npm**
 
 ### Installation
