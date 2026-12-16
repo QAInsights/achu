@@ -288,12 +288,21 @@ describe('AppContext', () => {
   });
 
   describe('Keyboard shortcuts', () => {
-    it('fires undo on Ctrl+Z', () => {
+    it('fires undo on Ctrl+Z with an uppercase key and no Shift', () => {
       render(<AppProvider><div>test</div></AppProvider>);
       act(() => {
-        window.dispatchEvent(new KeyboardEvent('keydown', { ctrlKey: true, key: 'z', bubbles: true }));
+        window.dispatchEvent(new KeyboardEvent('keydown', { ctrlKey: true, key: 'Z', bubbles: true }));
       });
       expect(mockUseHistory.handleUndo).toHaveBeenCalled();
+    });
+
+    it('fires redo on Ctrl+Shift+Z', () => {
+      render(<AppProvider><div>test</div></AppProvider>);
+      act(() => {
+        window.dispatchEvent(new KeyboardEvent('keydown', { ctrlKey: true, shiftKey: true, key: 'Z', bubbles: true }));
+      });
+      expect(mockUseHistory.handleRedo).toHaveBeenCalled();
+      expect(mockUseHistory.handleUndo).not.toHaveBeenCalled();
     });
 
     it('fires redo on Ctrl+Y', () => {

@@ -61,7 +61,7 @@ export default function ShortcutsHelpSection({ searchQuery = '' }: { searchQuery
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ color: 'var(--text-secondary)' }}>{s.label}</span>
                 {s.label === 'Paste Image' && <div><kbd>{getModKeyLabel()}</kbd> <kbd>V</kbd> or <kbd>{getModKeyLabel()}</kbd> <kbd>Alt</kbd> <kbd>V</kbd></div>}
-                {s.label === 'Undo / Redo' && <div><kbd>{getModKeyLabel()}</kbd> <kbd>Z</kbd> / <kbd>{getModKeyLabel()}</kbd> <kbd>Y</kbd></div>}
+                {s.label === 'Undo / Redo' && <div><kbd>{getModKeyLabel()}</kbd> <kbd>Z</kbd> / <kbd>{getModKeyLabel()}</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> / <kbd>{getModKeyLabel()}</kbd> <kbd>Y</kbd></div>}
                 {s.label === 'Save to Gallery' && <div><kbd>{getModKeyLabel()}</kbd> <kbd>S</kbd></div>}
                 {s.label === 'Export to file' && <div><kbd>{getModKeyLabel()}</kbd> <kbd>Shift</kbd> <kbd>S</kbd></div>}
                 {s.label === 'Toggle Gallery' && <div><kbd>{getModKeyLabel()}</kbd> <kbd>G</kbd></div>}
