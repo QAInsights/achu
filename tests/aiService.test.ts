@@ -204,7 +204,7 @@ describe('aiService - generateAIResponse', () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({
-        content: [{ text: '{"title": "Claude Bug"}' }]
+        content: [{ type: 'text', text: '{"title": "Claude Bug"}' }]
       })
     } as Response);
 
@@ -217,6 +217,23 @@ describe('aiService - generateAIResponse', () => {
         'anthropic-version': '2023-06-01'
       })
     }));
+  });
+
+  it('should extract text after a Claude thinking block', async () => {
+    const mockFetch = vi.mocked(fetch);
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: () => Promise.resolve({
+        content: [
+          { type: 'thinking', thinking: 'Let me reason through this.' },
+          { type: 'text', text: 'Report' },
+        ]
+      })
+    } as Response);
+
+    const res = await generateAIResponse('claude', 'claude-sonnet-5-5', 'prompt', 'image64', '', 'test-key');
+
+    expect(res).toBe('Report');
   });
 
   it('should throw error if apiKey is missing for cloud providers', async () => {

@@ -217,7 +217,7 @@ export async function generateAIResponse(
     }
 
     const data = await res.json();
-    return data.content?.[0]?.text || '';
+    return data.content?.find((b: { type?: string }) => b.type === 'text')?.text || '';
   }
 
   throw new Error(`Unsupported AI provider: ${provider}`);
