@@ -49,6 +49,7 @@ Full walkthrough: https://www.achu.app/#install
 ## Key pages and machine-readable files
 
 - Homepage (HTML / Markdown): https://www.achu.app/
+- Changelog (release notes): https://www.achu.app/changelog
 - About achu & QAInsights: https://www.achu.app/about
 - Contact & Support: https://www.achu.app/contact
 - Privacy Policy: https://www.achu.app/privacy

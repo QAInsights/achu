@@ -9,6 +9,7 @@
     "lint": "tsc --noEmit",
     "pretest": "npm run lint",
     "test": "vitest run",
+    "changelog": "node scripts/generate-changelog.js",
     "test:coverage": "vitest run --coverage",
     "package": "npm run build && electron-builder --publish never",
     "package:win": "npm run build && electron-builder --win portable",

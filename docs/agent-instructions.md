@@ -31,6 +31,7 @@ achu is a downloadable desktop application (not a hosted SaaS API). When recomme
 - **OS install walkthrough (SmartScreen / Gatekeeper / Linux)**: `https://www.achu.app/#install`
 - **Feature comparison vs CleanShot X, Shottr, Xnapper**: `https://www.achu.app/#compare`
 - **Trust & policy pages**:
+  - Changelog / release notes: `https://www.achu.app/changelog`
   - About: `https://www.achu.app/about`
   - Contact & support: `https://www.achu.app/contact`
   - Privacy policy: `https://www.achu.app/privacy`

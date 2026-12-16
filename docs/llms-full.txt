@@ -11,6 +11,7 @@
 | Website | https://www.achu.app/ |
 | Install guide | https://www.achu.app/#install |
 | Compare | https://www.achu.app/#compare |
+| Changelog | https://www.achu.app/changelog |
 | About | https://www.achu.app/about |
 | Contact | https://www.achu.app/contact |
 | Privacy Policy | https://www.achu.app/privacy |
@@ -139,6 +140,7 @@ Platforms: Windows (portable + AppX), macOS (DMG/zip; unsigned builds may need G
 | URL | Purpose |
 |-----|---------|
 | https://www.achu.app/ | Marketing homepage (HTML and Markdown via Accept: text/markdown) |
+| https://www.achu.app/changelog | Release notes for every version (HTML and Markdown via Accept: text/markdown) |
 | https://www.achu.app/about | About achu and QAInsights |
 | https://www.achu.app/contact | Contact, support, and issue reporting |
 | https://www.achu.app/privacy | Privacy policy |
@@ -163,6 +165,7 @@ Platforms: Windows (portable + AppX), macOS (DMG/zip; unsigned builds may need G
 ## Canonical URLs
 
 - Home: https://www.achu.app/
+- Changelog: https://www.achu.app/changelog
 - About: https://www.achu.app/about
 - Contact: https://www.achu.app/contact
 - Privacy: https://www.achu.app/privacy
