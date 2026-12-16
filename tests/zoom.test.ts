@@ -61,6 +61,7 @@ describe('Zoom', () => {
       expect(zoomIn('Zoom to fit', 0.43)).toBe('50%');
       expect(zoomOut('Zoom to fit', 0.43)).toBe('40%');
       expect(zoomIn('Zoom to fit', 0.05)).toBe('10%');
+      expect(zoomOut('Zoom to fit', 0.05)).toBe('Zoom to fit');
       expect(zoomIn('Zoom to fit', 1)).toBe('110%');
     });
     it('handles non-round values', () => {

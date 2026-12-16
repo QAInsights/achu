@@ -162,6 +162,84 @@ export default function CanvasPreview() {
 
   const handleZoomIn = () => setZoomLevel(zoomIn(zoomLevel, scaleFactor));
   const handleZoomOut = () => setZoomLevel(zoomOut(zoomLevel, scaleFactor));
+  const zoomByStepsRef = useRef<(direction: 'in' | 'out', steps: number) => void>(() => {});
+  zoomByStepsRef.current = (direction, steps) => {
+    setZoomLevel((currentZoom) => {
+      let nextZoom = currentZoom;
+      for (let i = 0; i < steps; i++) {
+        const currentScale = getCanvasPreviewScale(nextZoom, dims, containerSize, !!documentName);
+        nextZoom = direction === 'in'
+          ? zoomIn(nextZoom, currentScale)
+          : zoomOut(nextZoom, currentScale);
+      }
+      return nextZoom;
+    });
+  };
+
+  useEffect(() => {
+    const viewport = containerRef.current;
+    if (!viewport) return;
+
+    let accumulatedDeltaY = 0;
+    const handleWheel = (event: WheelEvent) => {
+      if (!event.ctrlKey && !event.metaKey) {
+        accumulatedDeltaY = 0;
+        return;
+      }
+
+      event.preventDefault();
+      accumulatedDeltaY += event.deltaY;
+      const steps = Math.floor(Math.abs(accumulatedDeltaY) / 100);
+      if (steps === 0) return;
+
+      const direction = accumulatedDeltaY < 0 ? 'in' : 'out';
+      accumulatedDeltaY -= Math.sign(accumulatedDeltaY) * steps * 100;
+      zoomByStepsRef.current(direction, steps);
+    };
+
+    viewport.addEventListener('wheel', handleWheel, { passive: false });
+    return () => viewport.removeEventListener('wheel', handleWheel);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (cropActive) return;
+
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+      if (event.key === '=' || event.key === '+') {
+        event.preventDefault();
+        handleZoomIn();
+        return;
+      }
+      if (event.key === '-') {
+        event.preventDefault();
+        handleZoomOut();
+        return;
+      }
+      if (event.shiftKey && event.code === 'Digit1') {
+        event.preventDefault();
+        setZoomLevel('Zoom to fit');
+        return;
+      }
+      if (event.shiftKey && event.code === 'Digit0') {
+        event.preventDefault();
+        setZoomLevel('100%');
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [cropActive, handleZoomIn, handleZoomOut, setZoomLevel]);
 
   const handleToggleBreakpoint = (line: number) => {
     const next = codeStudioBreakpoints.includes(line)

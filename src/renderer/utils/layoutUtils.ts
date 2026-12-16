@@ -17,6 +17,7 @@ export function zoomIn(zoomLevel: string, fitScale = 1): string {
 export function zoomOut(zoomLevel: string, fitScale = 1): string {
   const currentVal = zoomLevel === 'Zoom to fit' ? fitScale * 100 : parseFloat(zoomLevel);
   if (isNaN(currentVal)) return '100%';
+  if (currentVal <= 10) return zoomLevel;
   const nextVal = Math.min(500, Math.max(10, Math.ceil(currentVal / 10) * 10 - 10));
   return `${nextVal}%`;
 }
