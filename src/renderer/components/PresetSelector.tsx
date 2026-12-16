@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Search, ChevronDown, Check, X } from 'lucide-react';
+import { Search, ChevronDown, Check, X, Star } from 'lucide-react';
 import { useAppContext } from '../AppContext';
 import { platformPresets, PlatformPreset } from '../presetsData';
+import { getFavoritePresetKeys, presetKey, toggleFavoritePreset } from '../utils/presetFavorites';
 
 export default function PresetSelector() {
   const {
@@ -17,6 +18,7 @@ export default function PresetSelector() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [favorites, setFavorites] = useState<string[]>(() => getFavoritePresetKeys());
   const triggerRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -47,18 +49,18 @@ export default function PresetSelector() {
   }, [isOpen]);
 
   const handleSelect = (preset: PlatformPreset) => {
-    const presetKey = `${preset.platform} - ${preset.name}`;
+    const key = presetKey(preset);
     setAspectRatio('Custom');
     setCanvasWidth(preset.width);
     setCanvasHeight(preset.height);
-    setSelectedPreset(presetKey);
+    setSelectedPreset(key);
     setIsOpen(false);
     pushHistory({
       ...getCurrentConfig(),
       aspectRatio: 'Custom',
       canvasWidth: preset.width,
       canvasHeight: preset.height,
-      selectedPreset: presetKey,
+      selectedPreset: key,
     });
   };
 
@@ -82,9 +84,66 @@ export default function PresetSelector() {
     );
   });
 
-  const activePreset = platformPresets.find(
-    (p) => `${p.platform} - ${p.name}` === selectedPreset
-  );
+  const isFavorite = (preset: PlatformPreset) => favorites.includes(presetKey(preset));
+  const favoriteMatches = filteredPresets.filter(isFavorite);
+  const otherMatches = filteredPresets.filter((preset) => !isFavorite(preset));
+
+  const activePreset = platformPresets.find((p) => presetKey(p) === selectedPreset);
+
+  const renderPresetRow = (preset: PlatformPreset) => {
+    const key = presetKey(preset);
+    const isSelected = selectedPreset === key;
+    const isFav = isFavorite(preset);
+    const favoriteLabel = isFav ? 'Remove from favorites' : 'Add to favorites';
+
+    return (
+      <div
+        key={key}
+        className={`preset-item ${isSelected ? 'selected' : ''}`}
+        onClick={() => handleSelect(preset)}
+        title={preset.note}
+      >
+        <div className="preset-item-left">
+          <span className="preset-item-name">
+            {preset.platform !== 'Universal' && (
+              <span style={{ color: 'var(--text-secondary)', marginRight: '6px', fontSize: '0.8rem', fontWeight: 'normal' }}>
+                {preset.platform} -
+              </span>
+            )}
+            <span>{preset.name}</span>
+          </span>
+        </div>
+        <div className="preset-item-right">
+          <button
+            type="button"
+            className={`preset-favorite-btn ${isFav ? 'active' : ''}`}
+            aria-pressed={isFav}
+            aria-label={favoriteLabel}
+            title={favoriteLabel}
+            onClick={(e) => {
+              e.stopPropagation();
+              setFavorites(toggleFavoritePreset(key));
+            }}
+          >
+            <Star size={12} fill={isFav ? 'currentColor' : 'none'} aria-hidden="true" />
+          </button>
+          <span className="preset-item-dims" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+            {preset.width} × {preset.height} px
+          </span>
+          {isSelected && <Check className="preset-check-icon w-4 h-4" />}
+        </div>
+      </div>
+    );
+  };
+
+  const listItems = favoriteMatches.length > 0
+    ? [
+        <div key="__favorites-label" className="preset-section-label">Favorites</div>,
+        ...favoriteMatches.map(renderPresetRow),
+        <div key="__all-label" className="preset-section-label">All presets</div>,
+        ...otherMatches.map(renderPresetRow),
+      ]
+    : filteredPresets.map(renderPresetRow);
 
   const dropdown = (
     <div
@@ -110,37 +169,7 @@ export default function PresetSelector() {
       </div>
 
       <div className="preset-list">
-        {filteredPresets.length > 0 ? (
-          filteredPresets.map((preset) => {
-            const presetKey = `${preset.platform} - ${preset.name}`;
-            const isSelected = selectedPreset === presetKey;
-            return (
-              <div
-                key={presetKey}
-                className={`preset-item ${isSelected ? 'selected' : ''}`}
-                onClick={() => handleSelect(preset)}
-                title={preset.note}
-              >
-                <div className="preset-item-left">
-                  <span className="preset-item-name">
-                    {preset.platform !== 'Universal' && (
-                      <span style={{ color: 'var(--text-secondary)', marginRight: '6px', fontSize: '0.8rem', fontWeight: 'normal' }}>
-                        {preset.platform} -
-                      </span>
-                    )}
-                    <span>{preset.name}</span>
-                  </span>
-                </div>
-                <div className="preset-item-right">
-                  <span className="preset-item-dims" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                    {preset.width} × {preset.height} px
-                  </span>
-                  {isSelected && <Check className="preset-check-icon w-4 h-4" />}
-                </div>
-              </div>
-            );
-          })
-        ) : (
+        {filteredPresets.length > 0 ? listItems : (
           <div className="preset-no-results">No matching presets found</div>
         )}
       </div>
@@ -154,6 +183,7 @@ export default function PresetSelector() {
         className={`preset-selector-trigger ${isOpen ? 'open' : ''} ${activePreset ? 'has-value' : ''}`}
         onClick={() => {
           calcPos(); // sync: posRef is updated before setIsOpen re-render
+          if (!isOpen) setFavorites(getFavoritePresetKeys());
           setIsOpen((v) => !v);
         }}
       >
