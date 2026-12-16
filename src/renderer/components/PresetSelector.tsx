@@ -136,6 +136,15 @@ export default function PresetSelector() {
     );
   };
 
+  const listItems = favoriteMatches.length > 0
+    ? [
+        <div key="__favorites-label" className="preset-section-label">Favorites</div>,
+        ...favoriteMatches.map(renderPresetRow),
+        <div key="__all-label" className="preset-section-label">All presets</div>,
+        ...otherMatches.map(renderPresetRow),
+      ]
+    : filteredPresets.map(renderPresetRow);
+
   const dropdown = (
     <div
       ref={dropdownRef}
@@ -160,16 +169,7 @@ export default function PresetSelector() {
       </div>
 
       <div className="preset-list">
-        {filteredPresets.length > 0 ? (
-          favoriteMatches.length > 0 ? (
-            <>
-              <div className="preset-section-label">Favorites</div>
-              {favoriteMatches.map(renderPresetRow)}
-              <div className="preset-section-label">All presets</div>
-              {otherMatches.map(renderPresetRow)}
-            </>
-          ) : filteredPresets.map(renderPresetRow)
-        ) : (
+        {filteredPresets.length > 0 ? listItems : (
           <div className="preset-no-results">No matching presets found</div>
         )}
       </div>

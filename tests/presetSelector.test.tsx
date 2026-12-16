@@ -125,6 +125,24 @@ describe('PresetSelector', () => {
     expect(screen.queryByText('All presets')).not.toBeInTheDocument();
   });
 
+  it('keeps focus on the star button while starring and unstarring', () => {
+    render(<PresetSelector />);
+    fireEvent.click(screen.getByText('Select platform preset...'));
+
+    const row = screen.getByText('Video Thumbnail').closest('.preset-item') as HTMLElement;
+    const star = within(row).getByRole('button', { name: 'Add to favorites' });
+    star.focus();
+    expect(document.activeElement).toBe(star);
+
+    fireEvent.click(star);
+    expect(document.activeElement).toBe(star);
+    expect(star).toHaveAttribute('aria-label', 'Remove from favorites');
+
+    fireEvent.click(star);
+    expect(document.activeElement).toBe(star);
+    expect(star).toHaveAttribute('aria-label', 'Add to favorites');
+  });
+
   it('does not show Favorites when a search matches none of the favorites', () => {
     localStorage.setItem('snapframe-user-defaults', JSON.stringify({
       favoritePresets: ['YouTube - Video Thumbnail'],
