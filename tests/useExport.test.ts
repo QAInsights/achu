@@ -237,7 +237,9 @@ describe('useExport', () => {
 
       await expect(result.current.triggerExport()).resolves.toBe('cancelled');
 
-      expect(mockConfirm).toHaveBeenCalled();
+      expect(mockConfirm).toHaveBeenCalledWith(
+        'The image is 8.58MB, which exceeds the 8MB limit many social/Open Graph previews accept (iMessage, WhatsApp, Facebook, LinkedIn). Export as JPEG or reduce padding/scale to shrink it.\n\nExport anyway?'
+      );
     });
 
     it('does NOT call confirm for non-OG preset with large file', async () => {
