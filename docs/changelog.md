@@ -2,7 +2,27 @@
 
 Canonical URL: https://www.achu.app/changelog
 
-Every achu release, newest first. Latest release: **v26.11.01** (November 12, 2026). Downloads: https://github.com/QAInsights/achu/releases
+Every achu release, newest first. Latest release: **v26.12.00** (December 16, 2026). Downloads: https://github.com/QAInsights/achu/releases
+
+## v26.12.00 (December 16, 2026)
+
+**New**
+
+- Replace native alert() popups with in-app toasts ([#37](https://github.com/QAInsights/achu/pull/37))
+- Canvas zoom with Ctrl/Cmd+wheel, pinch and keyboard shortcuts ([#38](https://github.com/QAInsights/achu/pull/38))
+
+**Improved**
+
+- Refresh built-in AI model lists and migrate retired defaults ([#34](https://github.com/QAInsights/achu/pull/34))
+- Fix package description, per-OS package scripts and Node engine ([#40](https://github.com/QAInsights/achu/pull/40))
+
+**Fixed**
+
+- Support Mod+Shift+Z redo and case-insensitive undo ([#33](https://github.com/QAInsights/achu/pull/33))
+- Only show Before → After success toasts on real success ([#35](https://github.com/QAInsights/achu/pull/35))
+- Correct contradictory Open Graph size warning ([#36](https://github.com/QAInsights/achu/pull/36))
+
+Release notes and downloads: https://github.com/QAInsights/achu/releases/tag/v26.12.00
 
 ## v26.11.01 (November 12, 2026)
 
