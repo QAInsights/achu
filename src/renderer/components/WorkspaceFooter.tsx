@@ -19,10 +19,9 @@ export default function WorkspaceFooter() {
     exportBeforeAfter,
     copyBeforeAfter,
     handleSaveToGallery,
-    galleryToast,
     showToast,
   } = useAppContext();
-  const { openModal: openBurstModal, toast: burstToast } = useBurstPackContext();
+  const { openModal: openBurstModal } = useBurstPackContext();
 
   const [isShareMenuOpen, setIsShareMenuOpen] = useState(false);
   const [busyAction, setBusyAction] = useState<string | null>(null);
@@ -304,9 +303,6 @@ export default function WorkspaceFooter() {
           </div>
         )}
       </div>
-      {(galleryToast || burstToast) && (
-        <div className="gallery-toast" role="status" aria-live="polite">{galleryToast || burstToast}</div>
-      )}
     </div>
   );
 }

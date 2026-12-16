@@ -19,7 +19,8 @@ export function useExport(
   ensureDocumentName: () => string,
   setDocumentName: (name: string) => void,
   /** Fired after a successful copy / file export / gallery save (privacy-first growth counter). */
-  onExportSuccess?: () => void
+  onExportSuccess?: () => void,
+  notify?: (message: string, duration?: number) => void
 ) {
   const [exportFormat, setExportFormat] = useState<'png' | 'jpeg' | 'webp'>(() => {
     try {
@@ -359,7 +360,7 @@ export function useExport(
 
           onExportSuccess?.();
           trackFeature(exportFeatureByFormat[exportFormat]);
-          if (suffix) alert(suffix);
+          if (suffix) setTimeout(() => notify?.(`Exported. ${suffix}`, 6000), 0);
           resolve('saved');
         } catch (err) {
           console.error('Export failed:', err);

@@ -20,7 +20,8 @@ export function usePresets(
   setLightRaysCount?: React.Dispatch<React.SetStateAction<number>>,
   setLightRaysSourceX?: React.Dispatch<React.SetStateAction<number>>,
   setLightRaysSourceY?: React.Dispatch<React.SetStateAction<number>>,
-  handlePasteImage?: (src: string) => void
+  handlePasteImage?: (src: string) => void,
+  notify?: (message: string, duration?: number) => void
 ) {
   const [customPresets, setCustomPresets] = useState<any[]>([]);
   const [newPresetName, setNewPresetName] = useState<string>('');
@@ -77,7 +78,7 @@ export function usePresets(
         }
         trackFeature('paste_clipboard');
       } else {
-        alert('No image found in clipboard.');
+        notify?.('No image found in clipboard.', 4000);
       }
     }
   };

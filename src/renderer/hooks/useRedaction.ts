@@ -11,6 +11,7 @@ export function useRedaction(
   getCurrentConfig: () => RenderConfig,
   pushHistory: (config: any) => void,
   setCachedOcrResult: (val: { text: string; words: WordBoundingBox[] } | null) => void,
+  notify?: (message: string, duration?: number) => void
 ) {
   const [redactions, setRedactions] = useState<RedactionItem[]>([]);
   const [isScanningSecrets, setIsScanningSecrets] = useState<boolean>(false);
@@ -82,7 +83,7 @@ export function useRedaction(
     } catch (e) {
       trackFeature('err_privacy_scan');
       console.error('OCR Scanning failed:', e);
-      alert('Failed to scan screenshot: ' + (e as Error).message);
+      notify?.('Failed to scan screenshot: ' + (e as Error).message, 4000);
     } finally {
       setIsScanningSecrets(false);
     }

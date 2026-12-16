@@ -158,6 +158,23 @@ describe('GrabTextModal', () => {
     });
   });
 
+  it('shows a toast when text cannot be copied to either clipboard', async () => {
+    const showToast = vi.fn();
+    mockContext.showToast = showToast;
+    (window as any).snapFrameAPI.copyTextToClipboard = vi.fn().mockResolvedValue(false);
+    vi.mocked(navigator.clipboard.writeText).mockRejectedValueOnce(new Error('Clipboard unavailable'));
+    render(<GrabTextModal onClose={vi.fn()} />);
+    await waitFor(() => {
+      expect(screen.getByText('Copy Text')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByText('Copy Text'));
+
+    await waitFor(() => {
+      expect(showToast).toHaveBeenCalledWith('Could not copy text to clipboard.', 4000);
+    });
+  });
+
   it('applies trim transform before copying when trim is enabled', async () => {
     mockWorker.recognize.mockResolvedValue({ data: { text: '  foo  \n\nbar\n' } });
     render(<GrabTextModal onClose={vi.fn()} />);

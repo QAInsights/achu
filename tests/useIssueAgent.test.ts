@@ -76,6 +76,27 @@ describe('useIssueAgent telemetry', () => {
 
     expect(mockTrackFeature).not.toHaveBeenCalled();
   });
+
+  it('notifies when publishing an issue to GitHub fails', async () => {
+    const notify = vi.fn();
+    const { result } = renderHook(() => useIssueAgent(
+      'data:image/png;base64,encoded',
+      false,
+      () => ({} as any),
+      vi.fn(),
+      notify,
+    ));
+    act(() => result.current.setIssuePayload({} as any));
+
+    await act(async () => {
+      await result.current.pushIssueToGitHub();
+    });
+
+    expect(notify).toHaveBeenCalledWith(
+      'GitHub Publish Failed: GitHub Personal Access Token (PAT) is missing. Add it in settings.',
+      4000
+    );
+  });
 });
 
 describe('useIssueAgent saved model migration', () => {

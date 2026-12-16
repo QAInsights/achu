@@ -11,7 +11,7 @@ interface GrabTextModalProps {
 }
 
 export default function GrabTextModal({ onClose }: GrabTextModalProps) {
-  const { imageSrc } = useAppContext();
+  const { imageSrc, showToast } = useAppContext();
   const [loading, setLoading] = useState<boolean>(true);
   const [progress, setProgress] = useState<number>(0);
   const [text, setText] = useState<string>('');
@@ -124,7 +124,7 @@ export default function GrabTextModal({ onClose }: GrabTextModalProps) {
         await navigator.clipboard.writeText(finalPayload);
       } catch (err) {
         console.error('Clipboard copy failed:', err);
-        alert('Could not copy text to clipboard.');
+        showToast('Could not copy text to clipboard.', 4000);
         return;
       }
     }
