@@ -128,7 +128,7 @@ Right-click an annotation and choose **Reset Rotation** to straighten it without
 ## 🚀 Getting Started
 
 ### Prerequisites
-* **Node.js** 18 or higher
+* **Node.js** 22.12.0 or higher
 * **npm**
 
 ### Installation
@@ -159,7 +159,10 @@ achu uses `electron-builder` to package lightweight native binaries for Windows,
 | `npm run build` | Compile code | Generates optimized production bundles in `app-bundle/` |
 | `npm run test` | Run tests | Runs unit and rendering tests using `Vitest` |
 | `npm run test:coverage` | Coverage | Generates a coverage report via `v8` |
-| `npm run package` | Pack App | Builds production bundles and packages portable packages in `release/` |
+| `npm run package` | Package for current OS | Builds production bundles and packages the current OS's configured targets in `release/` |
+| `npm run package:win` | Package for Windows | Builds a portable `.exe` for Windows (x64 / arm64) |
+| `npm run package:mac` | Package for macOS | Builds macOS `.dmg` and `.zip` packages |
+| `npm run package:linux` | Package for Linux | Builds Linux AppImage and `.deb` packages |
 
 * **Windows Target:** Standalone portable `.exe` executable (x64 / arm64).
 * **Linux Target:** Standalone AppImage and `.deb` packages.

@@ -1,7 +1,7 @@
 {
   "name": "achu",
   "version": "2026.5.30",
-  "description": "A lightweight Windows desktop application for beautifying screenshots.",
+  "description": "A lightweight desktop app for Windows, macOS, and Linux that turns raw screenshots into polished visual assets.",
   "main": "main.js",
   "scripts": {
     "dev": "node scripts/dev.js",
@@ -10,11 +10,17 @@
     "pretest": "npm run lint",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "package": "npm run build && electron-builder --win portable"
+    "package": "npm run build && electron-builder --publish never",
+    "package:win": "npm run build && electron-builder --win portable",
+    "package:mac": "npm run build && electron-builder --mac --publish never",
+    "package:linux": "npm run build && electron-builder --linux --publish never"
   },
   "keywords": [],
   "author": "NaveenKumar Namachivayam <catch.nkn@gmail.com>",
   "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "dependencies": {
     "@paper-design/shaders": "0.0.77",
     "@paper-design/shaders-react": "^0.0.77",
