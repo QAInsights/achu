@@ -550,7 +550,7 @@ describe('useExport', () => {
       expect(saveFileSpy).toHaveBeenCalledWith(expect.any(String), 'png', 90, 'small');
     });
 
-    it('notifies with the tip for OG preset > 300KB via snapFrameAPI', async () => {
+    it('shows the OG tip after the export success toast for files > 300KB', async () => {
       stubCanvas('small');
       const mockNotify = vi.fn();
       const saveFileSpy = vi.fn().mockResolvedValue(true);
@@ -571,10 +571,15 @@ describe('useExport', () => {
         useExport(null, true, mockGetCurrentConfig, mockEnsureDocumentName, mockSetDocumentName, undefined, mockNotify)
       );
 
-      await expect(result.current.triggerExport()).resolves.toBe('saved');
+      const exportResult = await result.current.triggerExport();
+      mockNotify('Exported successfully');
+      await new Promise((resolve) => setTimeout(resolve, 0));
 
-      expect(mockNotify).toHaveBeenCalledWith(
-        expect.stringContaining('Tip: Keep Open Graph images under 300KB')
+      expect(exportResult).toBe('saved');
+      expect(mockNotify).toHaveBeenNthCalledWith(1, 'Exported successfully');
+      expect(mockNotify).toHaveBeenLastCalledWith(
+        'Exported. Tip: Keep Open Graph images under 300KB for best link preview performance.',
+        6000
       );
     });
 

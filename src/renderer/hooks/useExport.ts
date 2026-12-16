@@ -349,7 +349,7 @@ export function useExport(
 
           onExportSuccess?.();
           trackFeature(exportFeatureByFormat[exportFormat]);
-          if (suffix) notify?.(suffix);
+          if (suffix) setTimeout(() => notify?.(`Exported. ${suffix}`, 6000), 0);
           resolve('saved');
         } catch (err) {
           console.error('Export failed:', err);
