@@ -7,6 +7,7 @@ import { registerSettingsSection } from '../utils/settingsRegistry';
 const SHORTCUTS = [
   { label: 'Paste Image', keys: 'ctrl v alt' },
   { label: 'Undo / Redo', keys: 'ctrl z y' },
+  { label: 'Canvas Zoom', keys: 'zoom in out fit actual size = + - shift 1 0' },
   { label: 'Save to Gallery', keys: 'mod s save' },
   { label: 'Export to file', keys: 'mod shift s export' },
   { label: 'Toggle Gallery', keys: 'mod g gallery' },
@@ -33,7 +34,7 @@ const TOOLBAR_SHORTCUTS = [
 
 const SUPPORT_KEYWORDS = 'support project donate donation github repo repository buy coffee';
 
-registerSettingsSection({ tab: 'shortcuts', label: 'Keyboard Shortcuts', keywords: 'keyboard shortcut paste undo redo save delete export toggle gallery code studio select move rectangle circle line arrow text pen emoji copy duplicate cut annotation nudge position constrain square angle 45 drawing step numbered callout badge crop trim x enter apply escape cancel ratio resize' });
+registerSettingsSection({ tab: 'shortcuts', label: 'Keyboard Shortcuts', keywords: 'keyboard shortcut paste undo redo save delete export zoom fit canvas actual size toggle gallery code studio select move rectangle circle line arrow text pen emoji copy duplicate cut annotation nudge position constrain square angle 45 drawing step numbered callout badge crop trim x enter apply escape cancel ratio resize' });
 registerSettingsSection({ tab: 'shortcuts', label: 'Support & Project', keywords: SUPPORT_KEYWORDS });
 
 export default function ShortcutsHelpSection({ searchQuery = '' }: { searchQuery?: string }) {
@@ -62,6 +63,7 @@ export default function ShortcutsHelpSection({ searchQuery = '' }: { searchQuery
                 <span style={{ color: 'var(--text-secondary)' }}>{s.label}</span>
                 {s.label === 'Paste Image' && <div><kbd>{getModKeyLabel()}</kbd> <kbd>V</kbd> or <kbd>{getModKeyLabel()}</kbd> <kbd>Alt</kbd> <kbd>V</kbd></div>}
                 {s.label === 'Undo / Redo' && <div><kbd>{getModKeyLabel()}</kbd> <kbd>Z</kbd> / <kbd>{getModKeyLabel()}</kbd> <kbd>Y</kbd></div>}
+                {s.label === 'Canvas Zoom' && <div><kbd>+</kbd> / <kbd>=</kbd> zoom in; <kbd>-</kbd> zoom out; <kbd>Shift</kbd>+<kbd>1</kbd> fit; <kbd>Shift</kbd>+<kbd>0</kbd> 100%</div>}
                 {s.label === 'Save to Gallery' && <div><kbd>{getModKeyLabel()}</kbd> <kbd>S</kbd></div>}
                 {s.label === 'Export to file' && <div><kbd>{getModKeyLabel()}</kbd> <kbd>Shift</kbd> <kbd>S</kbd></div>}
                 {s.label === 'Toggle Gallery' && <div><kbd>{getModKeyLabel()}</kbd> <kbd>G</kbd></div>}

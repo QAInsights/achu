@@ -109,6 +109,10 @@ Stitching works best with content-only captures: crop repeated browser chrome, s
 | **`Ctrl` + `V`** / **`Ctrl` + `Alt` + `V`** | Paste image from Clipboard |
 | **`Ctrl` + `Z`** | Undo last action |
 | **`Ctrl` + `Y`** | Redo last action |
+| **`+`** / **`=`** | Zoom canvas in |
+| **`-`** | Zoom canvas out |
+| **`Shift` + `1`** | Fit canvas to window |
+| **`Shift` + `0`** | Set canvas zoom to 100% |
 | **`Ctrl` + `Shift` + `S`** | Copy beautified snap to clipboard |
 | **`Delete`** / **`Backspace`** | Delete selected annotation object |
 | **Arrow keys** / **`Shift` + Arrow keys** | Nudge the selected annotation by 1 / 10 canvas pixels while the canvas is focused; each held-key movement is one Undo step |

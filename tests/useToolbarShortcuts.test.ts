@@ -105,6 +105,13 @@ describe('useToolbarShortcuts', () => {
       pressKey('0');
       expect(mockSetActiveTool).toHaveBeenCalledWith('emoji');
     });
+
+    it('does not treat Shift+1 or Shift+0 as unmodified tool shortcuts', () => {
+      render();
+      pressKey('1', { shiftKey: true, code: 'Digit1' });
+      pressKey('0', { shiftKey: true, code: 'Digit0' });
+      expect(mockSetActiveTool).not.toHaveBeenCalled();
+    });
   });
 
   describe('letter key mappings', () => {

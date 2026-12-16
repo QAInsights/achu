@@ -1156,8 +1156,10 @@ describe('CanvasPreview', () => {
     
     render(<CanvasPreview />);
     
-    expect(screen.getByTitle('Zoom out (10%)')).toBeInTheDocument();
-    expect(screen.getByTitle('Zoom in (10%)')).toBeInTheDocument();
+    expect(screen.getByTitle('Zoom out (-)')).toBeInTheDocument();
+    expect(screen.getByTitle('Zoom in (+)')).toBeInTheDocument();
+    expect(screen.getByTitle('Fit canvas to window (Shift+1)')).toBeInTheDocument();
+    expect(screen.getByTitle('Actual size (Shift+0)')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Fit canvas to window' })).toBeInTheDocument();
   });
 
@@ -1167,7 +1169,7 @@ describe('CanvasPreview', () => {
     
     render(<CanvasPreview />);
     
-    expect(screen.queryByTitle('Zoom in (10%)')).not.toBeInTheDocument();
+    expect(screen.queryByTitle('Zoom in (+)')).not.toBeInTheDocument();
   });
 
   it('calls setZoomLevel on zoom in click', () => {
@@ -1176,7 +1178,7 @@ describe('CanvasPreview', () => {
     
     render(<CanvasPreview />);
     
-    fireEvent.click(screen.getByTitle('Zoom in (10%)'));
+    fireEvent.click(screen.getByTitle('Zoom in (+)'));
     expect(mockContext.setZoomLevel).toHaveBeenCalledWith('110%');
   });
 
@@ -1186,7 +1188,7 @@ describe('CanvasPreview', () => {
     
     render(<CanvasPreview />);
     
-    fireEvent.click(screen.getByTitle('Zoom out (10%)'));
+    fireEvent.click(screen.getByTitle('Zoom out (-)'));
     expect(mockContext.setZoomLevel).toHaveBeenCalledWith('90%');
   });
 
@@ -1200,6 +1202,114 @@ describe('CanvasPreview', () => {
     fireEvent.click(fitButton);
     
     expect(mockContext.setZoomLevel).toHaveBeenCalledWith('Zoom to fit');
+  });
+
+  it.each([
+    { key: '=', shiftKey: false },
+    { key: '+', shiftKey: true },
+  ])('zooms in with the $key key', ({ key, shiftKey }) => {
+    mockContext.imageSrc = 'data:image/png;base64,test';
+    mockContext.zoomLevel = '100%';
+    render(<CanvasPreview />);
+
+    fireEvent.keyDown(window, { key, shiftKey });
+
+    expect(mockContext.setZoomLevel).toHaveBeenCalledWith('110%');
+  });
+
+  it('zooms out with the minus key', () => {
+    mockContext.imageSrc = 'data:image/png;base64,test';
+    mockContext.zoomLevel = '100%';
+    render(<CanvasPreview />);
+
+    fireEvent.keyDown(window, { key: '-' });
+
+    expect(mockContext.setZoomLevel).toHaveBeenCalledWith('90%');
+  });
+
+  it.each([
+    ['!', 'Digit1', 'Zoom to fit'],
+    [')', 'Digit0', '100%'],
+  ])('uses Shift+%s for canvas zoom', (key, code, zoomLevel) => {
+    mockContext.imageSrc = 'data:image/png;base64,test';
+    render(<CanvasPreview />);
+
+    fireEvent.keyDown(window, { key, code, shiftKey: true });
+
+    expect(mockContext.setZoomLevel).toHaveBeenCalledWith(zoomLevel);
+  });
+
+  it('ignores zoom shortcuts while editing text or cropping', () => {
+    mockContext.imageSrc = 'data:image/png;base64,test';
+    render(<CanvasPreview />);
+
+    const input = document.createElement('input');
+    const textarea = document.createElement('textarea');
+    const editable = document.createElement('div');
+    Object.defineProperty(editable, 'isContentEditable', { value: true });
+    document.body.append(input, textarea, editable);
+
+    fireEvent.keyDown(input, { key: '+', shiftKey: true });
+    fireEvent.keyDown(textarea, { key: '-' });
+    fireEvent.keyDown(editable, { key: '=', code: 'Equal' });
+    expect(mockContext.setZoomLevel).not.toHaveBeenCalled();
+
+    input.remove();
+    textarea.remove();
+    editable.remove();
+  });
+
+  it('ignores zoom shortcuts while crop is active', () => {
+    mockContext.imageSrc = 'data:image/png;base64,test';
+    mockContext.cropActive = true;
+    render(<CanvasPreview />);
+
+    fireEvent.keyDown(window, { key: '+' });
+
+    expect(mockContext.setZoomLevel).not.toHaveBeenCalled();
+  });
+
+  it('zooms the canvas with Ctrl+wheel in 100-unit steps', () => {
+    mockContext.imageSrc = 'data:image/png;base64,test';
+    mockContext.zoomLevel = '100%';
+    const { container } = render(<CanvasPreview />);
+    const viewport = container.querySelector('.canvas-viewport')!;
+
+    const firstEvent = new WheelEvent('wheel', { deltaY: -50, ctrlKey: true, bubbles: true, cancelable: true });
+    viewport.dispatchEvent(firstEvent);
+    expect(mockContext.setZoomLevel).not.toHaveBeenCalled();
+
+    const secondEvent = new WheelEvent('wheel', { deltaY: -50, ctrlKey: true, bubbles: true, cancelable: true });
+    viewport.dispatchEvent(secondEvent);
+
+    expect(firstEvent.defaultPrevented).toBe(true);
+    expect(secondEvent.defaultPrevented).toBe(true);
+    expect(mockContext.setZoomLevel).toHaveBeenCalledWith(expect.any(Function));
+    expect(mockContext.setZoomLevel.mock.calls[0][0]('100%')).toBe('110%');
+  });
+
+  it('does not zoom the canvas with an unmodified wheel', () => {
+    mockContext.imageSrc = 'data:image/png;base64,test';
+    const { container } = render(<CanvasPreview />);
+    const viewport = container.querySelector('.canvas-viewport')!;
+    const event = new WheelEvent('wheel', { deltaY: -100, bubbles: true, cancelable: true });
+
+    viewport.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(mockContext.setZoomLevel).not.toHaveBeenCalled();
+  });
+
+  it('zooms the canvas with Cmd+wheel', () => {
+    mockContext.imageSrc = 'data:image/png;base64,test';
+    const { container } = render(<CanvasPreview />);
+    const viewport = container.querySelector('.canvas-viewport')!;
+    const event = new WheelEvent('wheel', { deltaY: -100, metaKey: true, bubbles: true, cancelable: true });
+
+    viewport.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(mockContext.setZoomLevel).toHaveBeenCalledWith(expect.any(Function));
   });
 
   it('offers actual size independently from fitting the canvas', () => {
@@ -1216,7 +1326,7 @@ describe('CanvasPreview', () => {
     
     render(<CanvasPreview />);
     
-    const zoomOutButton = screen.getByTitle('Zoom out (10%)');
+    const zoomOutButton = screen.getByTitle('Zoom out (-)');
     expect(zoomOutButton).toBeDisabled();
   });
 
@@ -1226,7 +1336,7 @@ describe('CanvasPreview', () => {
     
     render(<CanvasPreview />);
     
-    const zoomInButton = screen.getByTitle('Zoom in (10%)');
+    const zoomInButton = screen.getByTitle('Zoom in (+)');
     expect(zoomInButton).toBeDisabled();
   });
 

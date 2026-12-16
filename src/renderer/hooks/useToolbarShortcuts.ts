@@ -23,6 +23,9 @@ export function useToolbarShortcuts() {
       if (e.ctrlKey || e.metaKey || e.altKey) {
         return;
       }
+      if (e.shiftKey && (e.code === 'Digit1' || e.code === 'Digit0')) {
+        return;
+      }
 
       const key = e.key;
       if (key.toLowerCase() === 'x' && imageSrc && !noImageMode && !codeStudioActive && !galleryVisible) {
