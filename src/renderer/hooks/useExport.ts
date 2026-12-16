@@ -194,22 +194,32 @@ export function useExport(
     return composeBeforeAfter(beforeCanvas, afterCanvas);
   };
 
-  const exportBeforeAfter = () => {
-    if (!imageSrc || noImageMode) return;
-    loadImages(imageSrc, getCurrentConfig().backgroundValue, async (img) => {
-      const composed = buildBeforeAfterCanvas(img, () => undefined);
-      if (!composed) return;
-      const base64Data = composed.toDataURL('image/png');
-      if (window.snapFrameAPI) {
-        const saved = await window.snapFrameAPI.saveFile(base64Data, 'png', 100, 'original');
-        if (saved) trackFeature('export_before_after');
-      } else {
-        const link = document.createElement('a');
-        link.download = 'achu-before-after.png';
-        link.href = base64Data;
-        link.click();
-        trackFeature('export_before_after');
-      }
+  const exportBeforeAfter = (): Promise<'saved' | 'cancelled'> => {
+    if (!imageSrc || noImageMode) return Promise.resolve('cancelled');
+    return new Promise<'saved' | 'cancelled'>((resolve, reject) => {
+      loadImages(imageSrc, getCurrentConfig().backgroundValue, async (img) => {
+        try {
+          const composed = buildBeforeAfterCanvas(img, () => resolve('cancelled'));
+          if (!composed) return;
+          const base64Data = composed.toDataURL('image/png');
+          if (window.snapFrameAPI) {
+            const saved = await window.snapFrameAPI.saveFile(base64Data, 'png', 100, 'original');
+            if (!saved) {
+              resolve('cancelled');
+              return;
+            }
+          } else {
+            const link = document.createElement('a');
+            link.download = 'achu-before-after.png';
+            link.href = base64Data;
+            link.click();
+          }
+          trackFeature('export_before_after');
+          resolve('saved');
+        } catch (err) {
+          reject(err);
+        }
+      });
     });
   };
 
@@ -223,6 +233,7 @@ export function useExport(
           const base64Data = composed.toDataURL('image/png');
           if (window.snapFrameAPI) {
             const copied = await window.snapFrameAPI.copyImageToClipboard(base64Data);
+            if (copied === false) throw new Error('Copy failed');
             if (copied) trackFeature('export_before_after');
           } else {
             const blob = await new Promise<Blob | null>((res) => composed.toBlob(res, 'image/png'));

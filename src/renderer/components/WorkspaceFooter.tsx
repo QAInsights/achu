@@ -85,12 +85,12 @@ export default function WorkspaceFooter() {
     }
   };
 
-  const handleBeforeAfterExport = () => {
+  const handleBeforeAfterExport = async () => {
     if (busyAction || !canBeforeAfter) return;
     setBusyAction('before-after');
     try {
-      exportBeforeAfter();
-      showToast?.('Before → After exported');
+      const result = await exportBeforeAfter();
+      if (result === 'saved') showToast?.('Before → After exported');
     } catch {
       showToast?.('Before → After export failed', 4000);
     } finally {

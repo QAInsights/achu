@@ -50,7 +50,8 @@ describe('aiService - checkAIHealth', () => {
       headers: expect.objectContaining({
         'x-api-key': 'test-key',
         'anthropic-version': '2023-06-01'
-      })
+      }),
+      body: expect.stringContaining('"model":"claude-haiku-5-5"')
     }));
   });
 
@@ -203,7 +204,7 @@ describe('aiService - generateAIResponse', () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({
-        content: [{ text: '{"title": "Claude Bug"}' }]
+        content: [{ type: 'text', text: '{"title": "Claude Bug"}' }]
       })
     } as Response);
 
@@ -216,6 +217,23 @@ describe('aiService - generateAIResponse', () => {
         'anthropic-version': '2023-06-01'
       })
     }));
+  });
+
+  it('should extract text after a Claude thinking block', async () => {
+    const mockFetch = vi.mocked(fetch);
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: () => Promise.resolve({
+        content: [
+          { type: 'thinking', thinking: 'Let me reason through this.' },
+          { type: 'text', text: 'Report' },
+        ]
+      })
+    } as Response);
+
+    const res = await generateAIResponse('claude', 'claude-sonnet-5-5', 'prompt', 'image64', '', 'test-key');
+
+    expect(res).toBe('Report');
   });
 
   it('should throw error if apiKey is missing for cloud providers', async () => {
@@ -348,16 +366,16 @@ describe('aiService - generateAIResponse', () => {
     expect(res).toBe('');
   });
 
-  it('should remap claude haiku model id', async () => {
+  it('should send claude model ids unchanged', async () => {
     const mockFetch = vi.mocked(fetch);
     mockFetch.mockResolvedValueOnce({
       ok: true,
       json: () => Promise.resolve({ content: [{ text: 'x' }] }),
     } as Response);
 
-    await generateAIResponse('claude', 'claude-3-5-haiku-latest', 'prompt', 'img', '', 'key');
+    await generateAIResponse('claude', 'claude-haiku-5-5', 'prompt', 'img', '', 'key');
     const body = JSON.parse(mockFetch.mock.calls[0][1]!.body as string);
-    expect(body.model).toBe('claude-3-5-haiku-20241022');
+    expect(body.model).toBe('claude-haiku-5-5');
   });
 
   it('should handle Ollama response with empty response field', async () => {
@@ -371,4 +389,3 @@ describe('aiService - generateAIResponse', () => {
     expect(res).toBe('');
   });
 });
-

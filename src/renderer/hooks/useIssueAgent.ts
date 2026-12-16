@@ -10,6 +10,21 @@ import { fetchAndParseModels, DEFAULT_OPENAI_MODELS, DEFAULT_GEMINI_MODELS, DEFA
 import { downsampleImageForOcr } from '../utils/privacyGuardUtils';
 import { trackFeature } from '../utils/telemetry';
 
+const LEGACY_MODEL_IDS = {
+  openai: ['gpt-4o-mini', 'gpt-4o', 'o1-mini', 'o3-mini'],
+  google: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-1.5-flash', 'gemini-1.5-pro'],
+  claude: ['claude-3-5-sonnet-latest', 'claude-3-7-sonnet-latest', 'claude-3-5-opus-latest', 'claude-3-5-haiku-latest'],
+};
+
+function getMigratedModel(key: string, defaultModel: string, legacyIds: string[]) {
+  const savedModel = getUserDefault(key, defaultModel);
+  if (legacyIds.includes(savedModel)) {
+    updateUserDefault(key, defaultModel);
+    return defaultModel;
+  }
+  return savedModel;
+}
+
 const issueFeatureByProvider = {
   ollama: 'ai_issue_ollama',
   openai: 'ai_issue_openai',
@@ -29,9 +44,9 @@ export function useIssueAgent(
   const [aiProvider, setAiProviderState] = useState<'ollama' | 'openai' | 'google' | 'claude'>(() => getUserDefault('aiProvider', 'ollama') as any);
   const [ollamaEndpoint, setOllamaEndpointState] = useState<string>(() => getUserDefault('ollamaEndpoint', 'http://localhost:11434'));
   const [ollamaModel, setOllamaModelState] = useState<string>(() => getUserDefault('ollamaModel', 'llava-phi3'));
-  const [openaiModel, setOpenaiModelState] = useState<string>(() => getUserDefault('openaiModel', 'gpt-4o-mini'));
-  const [googleModel, setGoogleModelState] = useState<string>(() => getUserDefault('googleModel', 'gemini-2.5-flash'));
-  const [claudeModel, setClaudeModelState] = useState<string>(() => getUserDefault('claudeModel', 'claude-3-5-sonnet-latest'));
+  const [openaiModel, setOpenaiModelState] = useState<string>(() => getMigratedModel('openaiModel', DEFAULT_OPENAI_MODELS[0].value, LEGACY_MODEL_IDS.openai));
+  const [googleModel, setGoogleModelState] = useState<string>(() => getMigratedModel('googleModel', DEFAULT_GEMINI_MODELS[0].value, LEGACY_MODEL_IDS.google));
+  const [claudeModel, setClaudeModelState] = useState<string>(() => getMigratedModel('claudeModel', DEFAULT_CLAUDE_MODELS[0].value, LEGACY_MODEL_IDS.claude));
 
   const [aiCheckTrigger, setAiCheckTrigger] = useState(0);
   const triggerAiHealthCheck = useCallback(() => {

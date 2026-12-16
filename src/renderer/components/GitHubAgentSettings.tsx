@@ -10,6 +10,7 @@ import { useAppContext } from '../AppContext';
 import InspectorSection from './InspectorSection';
 import { fetchInstalledModels } from '../utils/ollamaUtils';
 import IssueReviewForm from './IssueReviewForm';
+import { DEFAULT_OPENAI_MODELS, DEFAULT_GEMINI_MODELS, DEFAULT_CLAUDE_MODELS } from '../utils/modelsDevUtils';
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -24,11 +25,11 @@ export default function GitHubAgentSettings() {
     ollamaEndpoint = 'http://localhost:11434',
     ollamaModel = 'llava-phi3',
     setOllamaModel = () => {},
-    openaiModel = 'gpt-4o-mini',
+    openaiModel = DEFAULT_OPENAI_MODELS[0].value,
     setOpenaiModel = () => {},
-    googleModel = 'gemini-2.5-flash',
+    googleModel = DEFAULT_GEMINI_MODELS[0].value,
     setGoogleModel = () => {},
-    claudeModel = 'claude-3-5-sonnet-latest',
+    claudeModel = DEFAULT_CLAUDE_MODELS[0].value,
     setClaudeModel = () => {},
     ollamaAvailable = false,
     generateIssue = async () => {},

@@ -16,9 +16,9 @@ vi.mock('../src/renderer/hooks/useConnectionPoll', () => ({
 
 vi.mock('../src/renderer/utils/modelsDevUtils', () => ({
   fetchAndParseModels: vi.fn().mockResolvedValue({ openai: [], google: [], claude: [] }),
-  DEFAULT_OPENAI_MODELS: [],
-  DEFAULT_GEMINI_MODELS: [],
-  DEFAULT_CLAUDE_MODELS: [],
+  DEFAULT_OPENAI_MODELS: [{ value: 'gpt-6.1-terra', label: 'GPT-6.1 Terra (Default)' }],
+  DEFAULT_GEMINI_MODELS: [{ value: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (Default)' }],
+  DEFAULT_CLAUDE_MODELS: [{ value: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (Default)' }],
 }));
 
 vi.mock('../src/renderer/utils/privacyGuardUtils', () => ({
@@ -35,6 +35,7 @@ import { useIssueAgent } from '../src/renderer/hooks/useIssueAgent';
 describe('useIssueAgent telemetry', () => {
   beforeEach(() => {
     mockTrackFeature.mockClear();
+    localStorage.clear();
     mockDownsampleImageForOcr.mockResolvedValue({
       dataUrl: 'data:image/png;base64,encoded',
       width: 1,
@@ -74,5 +75,45 @@ describe('useIssueAgent telemetry', () => {
     });
 
     expect(mockTrackFeature).not.toHaveBeenCalled();
+  });
+});
+
+describe('useIssueAgent saved model migration', () => {
+  const legacyModels = [
+    ['openaiModel', 'gpt-4o-mini', 'gpt-6.1-terra'],
+    ['openaiModel', 'gpt-4o', 'gpt-6.1-terra'],
+    ['openaiModel', 'o1-mini', 'gpt-6.1-terra'],
+    ['openaiModel', 'o3-mini', 'gpt-6.1-terra'],
+    ['googleModel', 'gemini-2.5-flash', 'gemini-3.8-flash'],
+    ['googleModel', 'gemini-2.5-pro', 'gemini-3.8-flash'],
+    ['googleModel', 'gemini-1.5-flash', 'gemini-3.8-flash'],
+    ['googleModel', 'gemini-1.5-pro', 'gemini-3.8-flash'],
+    ['claudeModel', 'claude-3-5-sonnet-latest', 'claude-sonnet-5-5'],
+    ['claudeModel', 'claude-3-7-sonnet-latest', 'claude-sonnet-5-5'],
+    ['claudeModel', 'claude-3-5-opus-latest', 'claude-sonnet-5-5'],
+    ['claudeModel', 'claude-3-5-haiku-latest', 'claude-sonnet-5-5'],
+  ] as const;
+
+  it.each(legacyModels)('migrates saved %s value %s', (key, oldModel, newModel) => {
+    localStorage.setItem('snapframe-user-defaults', JSON.stringify({ [key]: oldModel }));
+
+    const { result } = renderHook(() => useIssueAgent(null, false, () => ({} as any), vi.fn()));
+
+    expect(result.current[key]).toBe(newModel);
+    expect(JSON.parse(localStorage.getItem('snapframe-user-defaults')!)[key]).toBe(newModel);
+  });
+
+  it('preserves custom model ids', () => {
+    localStorage.setItem('snapframe-user-defaults', JSON.stringify({
+      openaiModel: 'org/custom-openai',
+      googleModel: 'custom-gemini',
+      claudeModel: 'custom-claude',
+    }));
+
+    const { result } = renderHook(() => useIssueAgent(null, false, () => ({} as any), vi.fn()));
+
+    expect(result.current.openaiModel).toBe('org/custom-openai');
+    expect(result.current.googleModel).toBe('custom-gemini');
+    expect(result.current.claudeModel).toBe('custom-claude');
   });
 });

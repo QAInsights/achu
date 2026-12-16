@@ -3,6 +3,7 @@ import { useAppContext } from '../AppContext';
 import { Cpu } from 'lucide-react';
 import { updateUserDefault } from '../utils/storageUtils';
 import { registerSettingsSection } from '../utils/settingsRegistry';
+import { DEFAULT_OPENAI_MODELS, DEFAULT_GEMINI_MODELS, DEFAULT_CLAUDE_MODELS } from '../utils/modelsDevUtils';
 
 const PROVIDER_KEYWORDS = 'ai provider ollama openai gemini claude anthropic model endpoint api key connection test custom google local cloud';
 const GITHUB_KEYWORDS = 'github integration repository repo token pat personal access attribution markdown';
@@ -98,13 +99,13 @@ export default function AiIntegrationsSection({ searchQuery = '' }: { searchQuer
   };
 
   // Model detection helpers
-  const isStandardOpenaiModel = ['gpt-4o-mini', 'gpt-4o', 'o1-mini', 'o3-mini'].includes(openaiModel);
+  const isStandardOpenaiModel = DEFAULT_OPENAI_MODELS.some(model => model.value === openaiModel);
   const openaiSelectValue = isStandardOpenaiModel ? openaiModel : 'custom';
 
-  const isStandardGoogleModel = ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-1.5-flash', 'gemini-1.5-pro'].includes(googleModel);
+  const isStandardGoogleModel = DEFAULT_GEMINI_MODELS.some(model => model.value === googleModel);
   const googleSelectValue = isStandardGoogleModel ? googleModel : 'custom';
 
-  const isStandardClaudeModel = ['claude-3-5-sonnet-latest', 'claude-3-7-sonnet-latest', 'claude-3-5-opus-latest'].includes(claudeModel);
+  const isStandardClaudeModel = DEFAULT_CLAUDE_MODELS.some(model => model.value === claudeModel);
   const claudeSelectValue = isStandardClaudeModel ? claudeModel : 'custom';
 
   if (!showProviders && !showGitHub) {

@@ -68,6 +68,39 @@ describe('useExport', () => {
     });
   }
 
+  function stubBeforeAfterImage() {
+    class MockImage {
+      naturalWidth = 100;
+      naturalHeight = 100;
+      width = 100;
+      height = 100;
+      onload: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+
+      set src(_value: string) {
+        queueMicrotask(() => this.onload?.());
+      }
+    }
+
+    vi.stubGlobal('Image', MockImage);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => ({
+      fillRect: vi.fn(),
+      drawImage: vi.fn(),
+      fillText: vi.fn(),
+      beginPath: vi.fn(),
+      rect: vi.fn(),
+      roundRect: vi.fn(),
+      fill: vi.fn(),
+      clip: vi.fn(),
+      save: vi.fn(),
+      restore: vi.fn(),
+      moveTo: vi.fn(),
+      lineTo: vi.fn(),
+      stroke: vi.fn(),
+    } as any));
+    vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue(makeSmallBase64());
+  }
+
   // -----------------------------------------------------------------------
   // initial state
   // -----------------------------------------------------------------------
@@ -720,6 +753,65 @@ describe('useExport', () => {
 
       expect(mockConfirm).toHaveBeenCalled();
       expect(writeSpy).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('exportBeforeAfter', () => {
+    it('resolves cancelled when there is no image', async () => {
+      const { result } = renderHook(() =>
+        useExport(null, false, mockGetCurrentConfig, mockEnsureDocumentName, mockSetDocumentName)
+      );
+
+      await expect(result.current.exportBeforeAfter()).resolves.toBe('cancelled');
+    });
+
+    it('resolves cancelled when saveFile returns false', async () => {
+      stubBeforeAfterImage();
+      const saveFile = vi.fn().mockResolvedValue(false);
+      vi.stubGlobal('snapFrameAPI', { saveFile });
+      const { result } = renderHook(() =>
+        useExport('data:image/png;base64,image', false, mockGetCurrentConfig, mockEnsureDocumentName, mockSetDocumentName)
+      );
+
+      await expect(result.current.exportBeforeAfter()).resolves.toBe('cancelled');
+      expect(saveFile).toHaveBeenCalled();
+      expect(mockTrackFeature).not.toHaveBeenCalledWith('export_before_after');
+    });
+
+    it('resolves saved when saveFile succeeds', async () => {
+      stubBeforeAfterImage();
+      const saveFile = vi.fn().mockResolvedValue(true);
+      vi.stubGlobal('snapFrameAPI', { saveFile });
+      const { result } = renderHook(() =>
+        useExport('data:image/png;base64,image', false, mockGetCurrentConfig, mockEnsureDocumentName, mockSetDocumentName)
+      );
+
+      await expect(result.current.exportBeforeAfter()).resolves.toBe('saved');
+      expect(mockTrackFeature).toHaveBeenCalledWith('export_before_after');
+    });
+
+    it('rejects when saveFile fails', async () => {
+      stubBeforeAfterImage();
+      vi.stubGlobal('snapFrameAPI', { saveFile: vi.fn().mockRejectedValue(new Error('Write failed')) });
+      const { result } = renderHook(() =>
+        useExport('data:image/png;base64,image', false, mockGetCurrentConfig, mockEnsureDocumentName, mockSetDocumentName)
+      );
+
+      await expect(result.current.exportBeforeAfter()).rejects.toThrow('Write failed');
+    });
+  });
+
+  describe('copyBeforeAfter', () => {
+    it('rejects when the bridge reports that copying failed', async () => {
+      stubBeforeAfterImage();
+      const copyImageToClipboard = vi.fn().mockResolvedValue(false);
+      vi.stubGlobal('snapFrameAPI', { copyImageToClipboard });
+      const { result } = renderHook(() =>
+        useExport('data:image/png;base64,image', false, mockGetCurrentConfig, mockEnsureDocumentName, mockSetDocumentName)
+      );
+
+      await expect(result.current.copyBeforeAfter()).rejects.toThrow('Copy failed');
+      expect(copyImageToClipboard).toHaveBeenCalled();
     });
   });
 

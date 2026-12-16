@@ -152,7 +152,7 @@ export interface AppContextType extends ReturnType<typeof useCrop> {
   deleteCustomPreset: (id: string, e: React.MouseEvent) => void;
   copyBeautifiedImage: (caption?: string) => Promise<void>;
   triggerExport: () => Promise<'saved' | 'cancelled'>;
-  exportBeforeAfter: () => void;
+  exportBeforeAfter: () => Promise<'saved' | 'cancelled'>;
   copyBeforeAfter: () => Promise<void>;
   saveToGallery: () => Promise<{ success: boolean; path?: string; name?: string; error?: { code: string; message: string } }>;
   handleSaveToGallery: () => Promise<void>;

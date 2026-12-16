@@ -65,7 +65,7 @@ export async function checkAIHealth(provider: string, endpoint: string, apiKey: 
           'anthropic-version': '2023-06-01'
         },
         body: JSON.stringify({
-          model: 'claude-3-5-sonnet-latest',
+          model: 'claude-haiku-5-5',
           max_tokens: 1,
           messages: [{ role: 'user', content: 'Ping' }]
         }),
@@ -182,7 +182,6 @@ export async function generateAIResponse(
   }
 
   if (provider === 'claude') {
-    const finalModel = model === 'claude-3-5-haiku-latest' ? 'claude-3-5-haiku-20241022' : model;
     const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
@@ -191,7 +190,7 @@ export async function generateAIResponse(
         'anthropic-version': '2023-06-01'
       },
       body: JSON.stringify({
-        model: finalModel,
+        model,
         max_tokens: 4000,
         messages: [
           {
@@ -218,9 +217,8 @@ export async function generateAIResponse(
     }
 
     const data = await res.json();
-    return data.content?.[0]?.text || '';
+    return data.content?.find((b: { type?: string }) => b.type === 'text')?.text || '';
   }
 
   throw new Error(`Unsupported AI provider: ${provider}`);
 }
-
