@@ -11,11 +11,11 @@ const mockContext = {
   setOllamaEndpoint: vi.fn(),
   ollamaModel: 'llama3',
   setOllamaModel: vi.fn(),
-  openaiModel: 'gpt-4o-mini',
+  openaiModel: 'gpt-6.1-terra',
   setOpenaiModel: vi.fn(),
-  googleModel: 'gemini-1.5-flash',
+  googleModel: 'gemini-3.8-flash',
   setGoogleModel: vi.fn(),
-  claudeModel: 'claude-3-5-sonnet-latest',
+  claudeModel: 'claude-sonnet-5-5',
   setClaudeModel: vi.fn(),
   githubRepo: 'owner/repo',
   setGithubRepo: vi.fn(),
@@ -24,9 +24,9 @@ const mockContext = {
   pushHistory: vi.fn(),
   getCurrentConfig: vi.fn(() => ({})),
   triggerAiHealthCheck: vi.fn(),
-  openaiModelsList: [{ value: 'gpt-4o-mini', label: 'GPT-4o Mini' }],
-  googleModelsList: [{ value: 'gemini-1.5-flash', label: 'Gemini 1.5 Flash' }],
-  claudeModelsList: [{ value: 'claude-3-5-sonnet-latest', label: 'Claude 3.5 Sonnet' }],
+  openaiModelsList: [{ value: 'gpt-6.1-terra', label: 'GPT-6.1 Terra (Default)' }],
+  googleModelsList: [{ value: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (Default)' }],
+  claudeModelsList: [{ value: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (Default)' }],
 };
 
 vi.mock('../src/renderer/AppContext', () => ({

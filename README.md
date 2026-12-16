@@ -61,9 +61,9 @@
 * **Automated Bug Reporting:** Uses vision models to analyze your screenshot and generate full GitHub issue templates (titles, tags, reproduction steps, and system context).
 * **Multi-Provider AI support:** 
   * **Ollama (Fully Offline):** Run models locally (e.g., `llava-phi3`) with no external data leaks.
-  * **Google Gemini:** `gemini-2.5-flash`
-  * **OpenAI:** `gpt-4o-mini`
-  * **Anthropic Claude:** `claude-3-5-sonnet-latest`
+  * **Google Gemini:** `gemini-3.8-flash` (Gemini 3.8 Flash)
+  * **OpenAI:** `gpt-6.1-terra` (GPT-6.1 Terra)
+  * **Anthropic Claude:** `claude-sonnet-5-5` (Claude Sonnet 5.5)
 * **Direct GitHub Integration:** Connect your repository and push the generated issue reports directly to GitHub.
 
 ### 🔍 OCR Canvas Text Grabber
