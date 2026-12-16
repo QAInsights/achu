@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AppProvider, useAppContext } from './AppContext';
 import { GalleryProvider, useGalleryContext } from './contexts/GalleryContext';
-import { BurstPackProvider } from './contexts/BurstPackContext';
+import { BurstPackProvider, useBurstPackContext } from './contexts/BurstPackContext';
 import BurstPackModal from './components/burst/BurstPackModal';
 import StitchModal from './components/StitchModal';
 import Sidebar from './components/Sidebar';
@@ -19,7 +19,8 @@ import logoUrl from '../../assets/logo.svg';
 import { MIN_WORKSPACE_WIDTH } from './utils/layoutUtils';
 
 function AppContent() {
-  const { handleDragOver, handleDragLeave, handleDrop, sidebarVisible, fileInputRef, handleHTMLFileInput, onImageLoaded, sidebarPosition, secondarySidebarVisible, setSecondarySidebarVisible, secondarySidebarPosition, shareAchuPromptOpen, setShareAchuPromptOpen } = useAppContext();
+  const { handleDragOver, handleDragLeave, handleDrop, sidebarVisible, fileInputRef, handleHTMLFileInput, onImageLoaded, sidebarPosition, secondarySidebarVisible, setSecondarySidebarVisible, secondarySidebarPosition, shareAchuPromptOpen, setShareAchuPromptOpen, galleryToast } = useAppContext();
+  const { toast: burstToast } = useBurstPackContext();
   const [stitchOpen, setStitchOpen] = useState(false);
   const workspaceRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -68,6 +69,9 @@ function AppContent() {
       <StitchModal open={stitchOpen} onClose={() => setStitchOpen(false)} onImport={src => { onImageLoaded(src); closeGallery(); }} />
       <OnboardingTour />
       <ShareAchuPrompt open={shareAchuPromptOpen} onClose={() => setShareAchuPromptOpen(false)} />
+      {(galleryToast || burstToast) && (
+        <div className="gallery-toast" role="status" aria-live="polite">{galleryToast || burstToast}</div>
+      )}
       <input
         type="file"
         ref={fileInputRef as any}

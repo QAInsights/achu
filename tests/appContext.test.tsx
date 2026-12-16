@@ -1081,9 +1081,6 @@ describe('AppContext', () => {
         contextValues.setImageSrc('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
       });
 
-      // Suppress alert
-      const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
-
       await act(async () => {
         try {
           await contextValues.scanForSecrets();
@@ -1091,7 +1088,6 @@ describe('AppContext', () => {
       });
 
       expect(mockWorker.terminate).toHaveBeenCalled();
-      alertSpy.mockRestore();
     });
   });
 

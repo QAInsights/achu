@@ -550,10 +550,9 @@ describe('useExport', () => {
       expect(saveFileSpy).toHaveBeenCalledWith(expect.any(String), 'png', 90, 'small');
     });
 
-    it('calls alert with tip for OG preset > 300KB via snapFrameAPI', async () => {
+    it('notifies with the tip for OG preset > 300KB via snapFrameAPI', async () => {
       stubCanvas('small');
-      const mockAlert = vi.fn();
-      vi.stubGlobal('alert', mockAlert);
+      const mockNotify = vi.fn();
       const saveFileSpy = vi.fn().mockResolvedValue(true);
       vi.stubGlobal('snapFrameAPI', { saveFile: saveFileSpy });
 
@@ -569,20 +568,19 @@ describe('useExport', () => {
       });
 
       const { result } = renderHook(() =>
-        useExport(null, true, mockGetCurrentConfig, mockEnsureDocumentName, mockSetDocumentName)
+        useExport(null, true, mockGetCurrentConfig, mockEnsureDocumentName, mockSetDocumentName, undefined, mockNotify)
       );
 
       await expect(result.current.triggerExport()).resolves.toBe('saved');
 
-      expect(mockAlert).toHaveBeenCalledWith(
+      expect(mockNotify).toHaveBeenCalledWith(
         expect.stringContaining('Tip: Keep Open Graph images under 300KB')
       );
     });
 
-    it('does NOT call alert with tip for non-OG preset', async () => {
+    it('does not notify with the tip for non-OG preset', async () => {
       stubCanvas('small');
-      const mockAlert = vi.fn();
-      vi.stubGlobal('alert', mockAlert);
+      const mockNotify = vi.fn();
       const saveFileSpy = vi.fn().mockResolvedValue(true);
       vi.stubGlobal('snapFrameAPI', { saveFile: saveFileSpy });
 
@@ -597,12 +595,12 @@ describe('useExport', () => {
       });
 
       const { result } = renderHook(() =>
-        useExport(null, true, mockGetCurrentConfig, mockEnsureDocumentName, mockSetDocumentName)
+        useExport(null, true, mockGetCurrentConfig, mockEnsureDocumentName, mockSetDocumentName, undefined, mockNotify)
       );
 
       await result.current.triggerExport();
 
-      expect(mockAlert).not.toHaveBeenCalled();
+      expect(mockNotify).not.toHaveBeenCalled();
     });
 
     it('uses .webp extension for browser download when format is webp', async () => {

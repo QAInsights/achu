@@ -22,6 +22,7 @@ export function useIssueAgent(
   noImageMode: boolean,
   getCurrentConfig: () => RenderConfig,
   pushHistory: (config: any) => void,
+  notify?: (message: string, duration?: number) => void
 ) {
   const [issuePayload, setIssuePayload] = useState<GitHubIssuePayload | null>(null);
   const [isGeneratingIssue, setIsGeneratingIssue] = useState<boolean>(false);
@@ -352,7 +353,7 @@ Severity rules:
     } catch (err: any) {
       trackFeature('err_github_push');
       console.error('Push to GitHub failed:', err);
-      alert('GitHub Publish Failed: ' + err.message);
+      notify?.('GitHub Publish Failed: ' + err.message, 4000);
     }
   };
 

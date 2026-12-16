@@ -38,6 +38,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // 1. Style config hook (all style state)
   const style = useStyleConfig();
   const stepSizeActionRef = useRef<((size: number) => void) | null>(null);
+  const showToastRef = useRef<(message: string, duration?: number) => void>(() => {});
   const [stepSelected, setStepSelected] = useState(false);
 
   // 2. UI state (stays in AppContext)
@@ -228,10 +229,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   } = useHistory(applyConfig);
 
   // 5. Issue Agent hook
-  const issueAgent = useIssueAgent(imageSrc, style.noImageMode, getCurrentConfig, pushHistory);
+  const issueAgent = useIssueAgent(
+    imageSrc,
+    style.noImageMode,
+    getCurrentConfig,
+    pushHistory,
+    (m, d) => showToastRef.current(m, d)
+  );
 
   // 6. Redaction hook
-  const redaction = useRedaction(imageSrc, getCurrentConfig, pushHistory, issueAgent.setCachedOcrResult);
+  const redaction = useRedaction(
+    imageSrc,
+    getCurrentConfig,
+    pushHistory,
+    issueAgent.setCachedOcrResult,
+    (m, d) => showToastRef.current(m, d)
+  );
 
   // 7. Code Studio hook
   const codeStudio = useCodeStudio({
@@ -283,7 +296,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     getCurrentConfig, pushHistory, redaction.setRedactions,
     style.setBgGrain, style.setLightRaysStyle, style.setLightRaysOpacity,
     style.setLightRaysAngle, style.setLightRaysCount, style.setLightRaysSourceX, style.setLightRaysSourceY,
-    (src) => handlePasteImageRef.current(src)
+    (src) => handlePasteImageRef.current(src),
+    (m, d) => showToastRef.current(m, d)
   );
 
   const handlePasteImage = useCallback((dataUrl: string) => {
@@ -353,7 +367,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     getCurrentConfig,
     ensureDocumentName,
     setDocumentName,
-    () => onExportSuccessRef.current()
+    () => onExportSuccessRef.current(),
+    (m, d) => showToastRef.current(m, d)
   );
 
   const [galleryToast, setGalleryToast] = useState<string | null>(null);
@@ -370,6 +385,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       galleryToastTimerRef.current = null;
     }, duration);
   }, []);
+  showToastRef.current = showGalleryToast;
 
   const handleSaveToGallery = useCallback(async () => {
     try {
