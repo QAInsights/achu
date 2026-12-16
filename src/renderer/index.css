@@ -1492,6 +1492,15 @@ input:checked + .slider-switch:before {
   padding: var(--space-2);
 }
 
+.preset-section-label {
+  padding: 8px 12px 6px;
+  color: var(--text-tertiary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .preset-item {
   display: flex;
   justify-content: space-between;
@@ -1580,6 +1589,34 @@ input:checked + .slider-switch:before {
   gap: 8px;
   margin-left: 12px;
   flex-shrink: 0;
+}
+
+.preset-favorite-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out-quint), color var(--dur-fast) var(--ease-out-quint);
+}
+
+.preset-item:hover .preset-favorite-btn,
+.preset-favorite-btn:focus-visible,
+.preset-favorite-btn.active {
+  opacity: 1;
+}
+
+.preset-favorite-btn:hover:not(.active) {
+  color: var(--text-primary);
+}
+
+.preset-favorite-btn.active {
+  color: var(--accent);
 }
 
 .preset-platform-badge {
