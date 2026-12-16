@@ -27,7 +27,7 @@ describe('WorkspaceFooter & ShareMenu', () => {
       jpegQuality: 90,
       triggerExport: vi.fn().mockResolvedValue('saved'),
       copyBeautifiedImage: vi.fn().mockResolvedValue(undefined),
-      exportBeforeAfter: vi.fn(),
+      exportBeforeAfter: vi.fn().mockResolvedValue('saved'),
       copyBeforeAfter: vi.fn().mockResolvedValue(undefined),
       handleSaveToGallery: vi.fn().mockResolvedValue(undefined),
       galleryToast: null,
@@ -176,6 +176,33 @@ describe('WorkspaceFooter & ShareMenu', () => {
     });
   });
 
+  it('shows a success toast after Before/After export is saved', async () => {
+    render(<WorkspaceFooter />);
+    fireEvent.click(screen.getByTestId('before-after-export'));
+
+    await waitFor(() => {
+      expect(mockContext.exportBeforeAfter).toHaveBeenCalled();
+      expect(mockContext.showToast).toHaveBeenCalledWith('Before → After exported');
+    });
+  });
+
+  it('does not show a success toast when Before/After export is cancelled', async () => {
+    mockContext.exportBeforeAfter = vi.fn().mockResolvedValue('cancelled');
+    render(<WorkspaceFooter />);
+    fireEvent.click(screen.getByTestId('before-after-export'));
+
+    await waitFor(() => expect(mockContext.exportBeforeAfter).toHaveBeenCalled());
+    expect(mockContext.showToast).not.toHaveBeenCalled();
+  });
+
+  it('shows a failure toast when Before/After export rejects', async () => {
+    mockContext.exportBeforeAfter = vi.fn().mockRejectedValue(new Error('save failed'));
+    render(<WorkspaceFooter />);
+    fireEvent.click(screen.getByTestId('before-after-export'));
+
+    await waitFor(() => expect(mockContext.showToast).toHaveBeenCalledWith('Before → After export failed', 4000));
+  });
+
   it('shows a failure toast when export rejects', async () => {
     mockContext.triggerExport = vi.fn().mockRejectedValue(new Error('render failed'));
     render(<WorkspaceFooter />);
@@ -202,5 +229,14 @@ describe('WorkspaceFooter & ShareMenu', () => {
     await waitFor(() => {
       expect(mockContext.showToast).toHaveBeenCalledWith('Copy failed', 4000);
     });
+  });
+
+  it('shows an error toast when Before/After copy fails', async () => {
+    mockContext.copyBeforeAfter = vi.fn().mockRejectedValue(new Error('Copy failed'));
+    render(<WorkspaceFooter />);
+    fireEvent.click(screen.getByText('Share'));
+    fireEvent.click(screen.getByTestId('share-before-after'));
+
+    await waitFor(() => expect(mockContext.showToast).toHaveBeenCalledWith('Copy failed', 4000));
   });
 });
