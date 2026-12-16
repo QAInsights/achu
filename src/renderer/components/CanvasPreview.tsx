@@ -216,16 +216,6 @@ export default function CanvasPreview() {
       }
       if (event.ctrlKey || event.metaKey || event.altKey) return;
 
-      if (event.shiftKey && event.code === 'Digit1') {
-        event.preventDefault();
-        setZoomLevel('Zoom to fit');
-        return;
-      }
-      if (event.shiftKey && event.code === 'Digit0') {
-        event.preventDefault();
-        setZoomLevel('100%');
-        return;
-      }
       if (event.key === '=' || event.key === '+') {
         event.preventDefault();
         handleZoomIn();
@@ -234,6 +224,16 @@ export default function CanvasPreview() {
       if (event.key === '-') {
         event.preventDefault();
         handleZoomOut();
+        return;
+      }
+      if (event.shiftKey && event.code === 'Digit1') {
+        event.preventDefault();
+        setZoomLevel('Zoom to fit');
+        return;
+      }
+      if (event.shiftKey && event.code === 'Digit0') {
+        event.preventDefault();
+        setZoomLevel('100%');
       }
     };
 

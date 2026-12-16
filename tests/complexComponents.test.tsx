@@ -1227,6 +1227,17 @@ describe('CanvasPreview', () => {
     expect(mockContext.setZoomLevel).toHaveBeenCalledWith('90%');
   });
 
+  it('prioritizes plus over Shift+Digit1 on layouts where plus uses that key', () => {
+    mockContext.imageSrc = 'data:image/png;base64,test';
+    mockContext.zoomLevel = '100%';
+    render(<CanvasPreview />);
+
+    fireEvent.keyDown(window, { key: '+', code: 'Digit1', shiftKey: true });
+
+    expect(mockContext.setZoomLevel).toHaveBeenCalledWith('110%');
+    expect(mockContext.setZoomLevel).not.toHaveBeenCalledWith('Zoom to fit');
+  });
+
   it.each([
     ['!', 'Digit1', 'Zoom to fit'],
     [')', 'Digit0', '100%'],
