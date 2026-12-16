@@ -345,7 +345,7 @@
   border-radius: var(--radius-sm);
   box-shadow: var(--elev-2);
   border: 1px solid var(--border);
-  z-index: 1000;
+  z-index: 10001;
   animation: gallery-toast-in var(--dur) var(--ease-out-quint);
 }
 

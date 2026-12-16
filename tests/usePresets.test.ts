@@ -85,6 +85,7 @@ describe('usePresets', () => {
     backgroundValue?: string;
     setRedactions?: React.Dispatch<React.SetStateAction<any[]>>;
     handlePasteImage?: (src: string) => void;
+    notify?: (message: string, duration?: number) => void;
   }) =>
     renderHook(() =>
       usePresets(
@@ -105,7 +106,8 @@ describe('usePresets', () => {
         mockSetLightRaysCount,
         mockSetLightRaysSourceX,
         mockSetLightRaysSourceY,
-        overrides?.handlePasteImage
+        overrides?.handlePasteImage,
+        overrides?.notify
       )
     );
 
@@ -508,18 +510,17 @@ describe('usePresets', () => {
       expect(mockSetImageSrc).toHaveBeenCalledWith('data:image/png;base64,clipboard-test');
     });
 
-    it('shows alert when clipboard has no image in Electron', async () => {
+    it('notifies when clipboard has no image in Electron', async () => {
       const mockReadClipboard = vi.fn().mockResolvedValue(null);
       vi.stubGlobal('snapFrameAPI', { readImageFromClipboard: mockReadClipboard });
-      const mockAlert = vi.fn();
-      vi.stubGlobal('alert', mockAlert);
+      const mockNotify = vi.fn();
 
-      const { result } = render();
+      const { result } = render({ notify: mockNotify });
       await act(async () => {
         await result.current.pasteFromClipboard();
       });
 
-      expect(mockAlert).toHaveBeenCalledWith('No image found in clipboard.');
+      expect(mockNotify).toHaveBeenCalledWith('No image found in clipboard.', 4000);
     });
 
     it('calls handlePasteImage when provided', async () => {

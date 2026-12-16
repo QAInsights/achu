@@ -61,12 +61,13 @@ describe('useRedaction telemetry', () => {
 
   it('records scan errors', async () => {
     mockCreateWorker.mockRejectedValueOnce(new Error('OCR unavailable'));
-    vi.stubGlobal('alert', vi.fn());
+    const notify = vi.fn();
     const { result } = renderHook(() => useRedaction(
       'data:image/png;base64,encoded',
       () => ({} as any),
       vi.fn(),
       vi.fn(),
+      notify
     ));
 
     await act(async () => {
@@ -74,5 +75,6 @@ describe('useRedaction telemetry', () => {
     });
 
     expect(mockTrackFeature).toHaveBeenCalledWith('err_privacy_scan');
+    expect(notify).toHaveBeenCalledWith('Failed to scan screenshot: OCR unavailable', 4000);
   });
 });

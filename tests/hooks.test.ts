@@ -414,9 +414,8 @@ describe('usePresets', () => {
     expect(mockSetImageSrc).toHaveBeenCalledWith('data:image/png;base64,test');
   });
 
-  it('alerts when clipboard has no image', async () => {
-    const mockAlert = vi.fn();
-    vi.stubGlobal('alert', mockAlert);
+  it('notifies when clipboard has no image', async () => {
+    const mockNotify = vi.fn();
     vi.stubGlobal('snapFrameAPI', {
       readImageFromClipboard: vi.fn().mockResolvedValue(null),
     });
@@ -431,7 +430,17 @@ describe('usePresets', () => {
         'linear-gradient(...)',
         mockSetBackgroundValue,
         mockGetCurrentConfig,
-        mockPushHistory
+        mockPushHistory,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        mockNotify
       )
     );
 
@@ -439,7 +448,7 @@ describe('usePresets', () => {
       await result.current.pasteFromClipboard();
     });
 
-    expect(mockAlert).toHaveBeenCalledWith('No image found in clipboard.');
+    expect(mockNotify).toHaveBeenCalledWith('No image found in clipboard.', 4000);
   });
 
   it('falls back to file input click when snapFrameAPI is unavailable', () => {

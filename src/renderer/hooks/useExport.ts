@@ -19,7 +19,8 @@ export function useExport(
   ensureDocumentName: () => string,
   setDocumentName: (name: string) => void,
   /** Fired after a successful copy / file export / gallery save (privacy-first growth counter). */
-  onExportSuccess?: () => void
+  onExportSuccess?: () => void,
+  notify?: (message: string, duration?: number) => void
 ) {
   const [exportFormat, setExportFormat] = useState<'png' | 'jpeg' | 'webp'>(() => {
     try {
@@ -70,7 +71,7 @@ export function useExport(
     const sizeInMb = sizeInBytes / (1024 * 1024);
     if (sizeInMb > 8) {
       return confirm(
-        `Warning: The image is ${sizeInMb.toFixed(2)}MB, which exceeds the 8MB limit for social media/Open Graph previews (iMessage, WhatsApp, Facebook, etc.).\n\nIt is highly recommended to export as JPEG or reduce padding/scale to bring the file size under 300KB.\n\nDo you want to proceed anyway?`
+        `The image is ${sizeInMb.toFixed(2)}MB, which exceeds the 8MB limit many social/Open Graph previews accept (iMessage, WhatsApp, Facebook, LinkedIn). Export as JPEG or reduce padding/scale to shrink it.\n\nExport anyway?`
       );
     }
     return true;
@@ -359,7 +360,7 @@ export function useExport(
 
           onExportSuccess?.();
           trackFeature(exportFeatureByFormat[exportFormat]);
-          if (suffix) alert(suffix);
+          if (suffix) setTimeout(() => notify?.(`Exported. ${suffix}`, 6000), 0);
           resolve('saved');
         } catch (err) {
           console.error('Export failed:', err);
