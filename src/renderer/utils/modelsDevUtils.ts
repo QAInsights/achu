@@ -10,23 +10,23 @@ export interface DynamicModelsResult {
 }
 
 export const DEFAULT_OPENAI_MODELS: ModelOption[] = [
-  { value: 'gpt-4o-mini', label: 'GPT-4o Mini (Default)' },
-  { value: 'gpt-4o', label: 'GPT-4o' },
-  { value: 'o1-mini', label: 'o1 Mini' },
-  { value: 'o3-mini', label: 'o3 Mini' }
+  { value: 'gpt-6.1-terra', label: 'GPT-6.1 Terra (Default)' },
+  { value: 'gpt-6-luna', label: 'GPT-6 Luna' },
+  { value: 'gpt-6.2-sol', label: 'GPT-6.2 Sol' },
+  { value: 'gpt-6.3-astra', label: 'GPT-6.3 Astra' }
 ];
 
 export const DEFAULT_GEMINI_MODELS: ModelOption[] = [
-  { value: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (Default)' },
-  { value: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro' },
-  { value: 'gemini-1.5-flash', label: 'Gemini 1.5 Flash' },
-  { value: 'gemini-1.5-pro', label: 'Gemini 1.5 Pro' }
+  { value: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (Default)' },
+  { value: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite' },
+  { value: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen' },
+  { value: 'gemini-4-neon', label: 'Gemini 4 Neon' }
 ];
 
 export const DEFAULT_CLAUDE_MODELS: ModelOption[] = [
-  { value: 'claude-3-5-sonnet-latest', label: 'Claude 3.5 Sonnet (Default)' },
-  { value: 'claude-3-7-sonnet-latest', label: 'Claude 3.7 Sonnet' },
-  { value: 'claude-3-5-opus-latest', label: 'Claude 3.5 Opus' }
+  { value: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (Default)' },
+  { value: 'claude-haiku-5-5', label: 'Claude Haiku 5.5' },
+  { value: 'claude-opus-5-5', label: 'Claude Opus 5.5' }
 ];
 
 export async function fetchAndParseModels(): Promise<DynamicModelsResult> {

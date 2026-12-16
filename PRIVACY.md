@@ -63,9 +63,9 @@ When you use the AI-Powered Issue Agent feature, your screenshot is sent to the 
 
 | Provider | Privacy Policy |
 |----------|---------------|
-| **OpenAI** (GPT-4o-mini) | https://openai.com/policies/privacy-policy |
-| **Google Gemini** (gemini-2.5-flash) | https://policies.google.com/privacy |
-| **Anthropic Claude** (claude-3-5-sonnet) | https://www.anthropic.com/privacy |
+| **OpenAI** (GPT-6.1 Terra) | https://openai.com/policies/privacy-policy |
+| **Google Gemini** (Gemini 3.8 Flash) | https://policies.google.com/privacy |
+| **Anthropic Claude** (Claude Sonnet 5.5) | https://www.anthropic.com/privacy |
 | **Ollama** (local models, e.g., llava-phi3) | Fully offline — no data leaves your device |
 
 **Recommendation:** Use the Ollama (local) option if you want the AI Issue Agent to remain 100% private.

@@ -17,18 +17,30 @@ describe('modelsDevUtils', () => {
   });
 
   describe('DEFAULT_ constants', () => {
-    it('DEFAULT_OPENAI_MODELS has entries', () => {
-      expect(DEFAULT_OPENAI_MODELS.length).toBeGreaterThan(0);
-      expect(DEFAULT_OPENAI_MODELS[0]).toHaveProperty('value');
-      expect(DEFAULT_OPENAI_MODELS[0]).toHaveProperty('label');
+    it('contains the supported OpenAI model options', () => {
+      expect(DEFAULT_OPENAI_MODELS).toEqual([
+        { value: 'gpt-6.1-terra', label: 'GPT-6.1 Terra (Default)' },
+        { value: 'gpt-6-luna', label: 'GPT-6 Luna' },
+        { value: 'gpt-6.2-sol', label: 'GPT-6.2 Sol' },
+        { value: 'gpt-6.3-astra', label: 'GPT-6.3 Astra' },
+      ]);
     });
 
-    it('DEFAULT_GEMINI_MODELS has entries', () => {
-      expect(DEFAULT_GEMINI_MODELS.length).toBeGreaterThan(0);
+    it('contains the supported Gemini model options', () => {
+      expect(DEFAULT_GEMINI_MODELS).toEqual([
+        { value: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (Default)' },
+        { value: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash Lite' },
+        { value: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen' },
+        { value: 'gemini-4-neon', label: 'Gemini 4 Neon' },
+      ]);
     });
 
-    it('DEFAULT_CLAUDE_MODELS has entries', () => {
-      expect(DEFAULT_CLAUDE_MODELS.length).toBeGreaterThan(0);
+    it('contains the supported Claude model options', () => {
+      expect(DEFAULT_CLAUDE_MODELS).toEqual([
+        { value: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (Default)' },
+        { value: 'claude-haiku-5-5', label: 'Claude Haiku 5.5' },
+        { value: 'claude-opus-5-5', label: 'Claude Opus 5.5' },
+      ]);
     });
   });
 
