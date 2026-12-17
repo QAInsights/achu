@@ -107,6 +107,24 @@ body.light-theme {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Icon utility classes — the renderer has no Tailwind; these back the w-* and h-* classes used on lucide icons. */
+.w-2\.5 { width: 10px; }
+.w-3 { width: 12px; }
+.w-3\.5 { width: 14px; }
+.w-4 { width: 16px; }
+.w-4\.5 { width: 18px; }
+.w-5 { width: 20px; }
+.h-2\.5 { height: 10px; }
+.h-3 { height: 12px; }
+.h-3\.5 { height: 14px; }
+.h-4 { height: 16px; }
+.h-4\.5 { height: 18px; }
+.h-5 { height: 20px; }
+.animate-spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.text-accent { color: var(--accent); }
+svg.lucide { flex-shrink: 0; }
+
 html, body {
   font-family: var(--font-sans);
   background-color: var(--surface-0);
