@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useAppContext } from '../AppContext';
-import { X, Heart, Github } from 'lucide-react';
+import { X, Heart, Github, Sparkles } from 'lucide-react';
 import logoUrl from '../../../assets/logo.svg';
 import packageJson from '../../../package.json';
+import { ACHU_SITE_URL } from '../../shared/branding';
 import UpdateChecker from './UpdateChecker';
 
 export default function HelpModal() {
@@ -13,6 +14,7 @@ export default function HelpModal() {
 
   const currentYear = new Date().getFullYear();
   const platformName = window.snapFrameAPI ? window.snapFrameAPI.platform : navigator.platform;
+  const changelogUrl = `${ACHU_SITE_URL}/changelog`;
   
   const getVersions = () => {
     const apiVersions = window.snapFrameAPI?.versions;
@@ -136,10 +138,18 @@ export default function HelpModal() {
         <UpdateChecker />
 
         {/* Link / Action Buttons */}
-        <div style={{ display: 'flex', gap: '12px', marginBottom: '24px' }}>
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '24px' }}>
           <button
             className="btn btn-secondary"
-            style={{ flex: 1, gap: '8px', fontSize: '0.85rem', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ flex: 1, gap: '8px', fontSize: '0.85rem', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' , whiteSpace: 'nowrap' }}
+            onClick={() => window.snapFrameAPI ? window.snapFrameAPI.openURL(changelogUrl) : window.open(changelogUrl, '_blank')}
+            title="What's new in achu"
+          >
+            <Sparkles className="w-4 h-4" /> What's new
+          </button>
+          <button
+            className="btn btn-secondary"
+            style={{ flex: 1, gap: '8px', fontSize: '0.85rem', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' , whiteSpace: 'nowrap' }}
             onClick={() => window.snapFrameAPI ? window.snapFrameAPI.openURL('https://buymeacoffee.com/qainsights') : window.open('https://buymeacoffee.com/qainsights', '_blank')}
             title="Donate"
           >
@@ -147,11 +157,11 @@ export default function HelpModal() {
           </button>
           <button
             className="btn btn-secondary"
-            style={{ flex: 1, gap: '8px', fontSize: '0.85rem', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ flex: 1, gap: '8px', fontSize: '0.85rem', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' , whiteSpace: 'nowrap' }}
             onClick={() => window.snapFrameAPI ? window.snapFrameAPI.openURL('https://github.com/QAInsights/achu') : window.open('https://github.com/QAInsights/achu', '_blank')}
             title="GitHub Repository"
           >
-            <Github className="w-4 h-4" /> GitHub Repo
+            <Github className="w-4 h-4" /> GitHub
           </button>
         </div>
 
