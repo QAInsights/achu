@@ -125,7 +125,7 @@ export default function PresetSelector() {
               setFavorites(toggleFavoritePreset(key));
             }}
           >
-            <Star size={12} fill={isFav ? 'currentColor' : 'none'} aria-hidden="true" />
+            <Star className="w-3 h-3" fill={isFav ? 'currentColor' : 'none'} aria-hidden="true" />
           </button>
           <span className="preset-item-dims" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
             {preset.width} × {preset.height} px
