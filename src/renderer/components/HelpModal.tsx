@@ -141,7 +141,7 @@ export default function HelpModal() {
         <div style={{ display: 'flex', gap: '8px', marginBottom: '24px' }}>
           <button
             className="btn btn-secondary"
-            style={{ flex: 1, gap: '8px', fontSize: '0.85rem', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ flex: 1, gap: '8px', fontSize: '0.85rem', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' , whiteSpace: 'nowrap' }}
             onClick={() => window.snapFrameAPI ? window.snapFrameAPI.openURL(changelogUrl) : window.open(changelogUrl, '_blank')}
             title="What's new in achu"
           >
@@ -149,7 +149,7 @@ export default function HelpModal() {
           </button>
           <button
             className="btn btn-secondary"
-            style={{ flex: 1, gap: '8px', fontSize: '0.85rem', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ flex: 1, gap: '8px', fontSize: '0.85rem', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' , whiteSpace: 'nowrap' }}
             onClick={() => window.snapFrameAPI ? window.snapFrameAPI.openURL('https://buymeacoffee.com/qainsights') : window.open('https://buymeacoffee.com/qainsights', '_blank')}
             title="Donate"
           >
@@ -157,11 +157,11 @@ export default function HelpModal() {
           </button>
           <button
             className="btn btn-secondary"
-            style={{ flex: 1, gap: '8px', fontSize: '0.85rem', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ flex: 1, gap: '8px', fontSize: '0.85rem', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center' , whiteSpace: 'nowrap' }}
             onClick={() => window.snapFrameAPI ? window.snapFrameAPI.openURL('https://github.com/QAInsights/achu') : window.open('https://github.com/QAInsights/achu', '_blank')}
             title="GitHub Repository"
           >
-            <Github className="w-4 h-4" /> GitHub Repo
+            <Github className="w-4 h-4" /> GitHub
           </button>
         </div>
 

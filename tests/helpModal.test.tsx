@@ -65,7 +65,7 @@ describe('HelpModal', () => {
     it('renders Donate and GitHub buttons', () => {
       render(<HelpModal />);
       expect(screen.getByText('Donate')).toBeInTheDocument();
-      expect(screen.getByText('GitHub Repo')).toBeInTheDocument();
+      expect(screen.getByText('GitHub')).toBeInTheDocument();
     });
 
     it('renders the accessible What’s new button', () => {
@@ -250,7 +250,7 @@ describe('HelpModal', () => {
       vi.stubGlobal('snapFrameAPI', { openURL });
 
       render(<HelpModal />);
-      fireEvent.click(screen.getByText('GitHub Repo'));
+      fireEvent.click(screen.getByText('GitHub'));
       expect(openURL).toHaveBeenCalledWith('https://github.com/QAInsights/achu');
     });
   });
