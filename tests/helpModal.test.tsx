@@ -68,6 +68,11 @@ describe('HelpModal', () => {
       expect(screen.getByText('GitHub Repo')).toBeInTheDocument();
     });
 
+    it('renders the accessible What’s new button', () => {
+      render(<HelpModal />);
+      expect(screen.getByRole('button', { name: "What's new" })).toBeInTheDocument();
+    });
+
     it('renders Done and Copy buttons', () => {
       render(<HelpModal />);
       expect(screen.getByText('Done')).toBeInTheDocument();
@@ -211,6 +216,24 @@ describe('HelpModal', () => {
   describe('Donate and GitHub buttons', () => {
     beforeEach(() => {
       mockContext.helpVisible = true;
+    });
+
+    it('opens the changelog via snapFrameAPI when available', () => {
+      const openURL = vi.fn();
+      vi.stubGlobal('snapFrameAPI', { openURL });
+
+      render(<HelpModal />);
+      fireEvent.click(screen.getByRole('button', { name: "What's new" }));
+      expect(openURL).toHaveBeenCalledWith('https://achu.app/changelog');
+    });
+
+    it('opens the changelog in a new tab when snapFrameAPI is unavailable', () => {
+      vi.stubGlobal('snapFrameAPI', undefined);
+      const windowOpen = vi.spyOn(window, 'open').mockImplementation(() => null);
+
+      render(<HelpModal />);
+      fireEvent.click(screen.getByRole('button', { name: "What's new" }));
+      expect(windowOpen).toHaveBeenCalledWith('https://achu.app/changelog', '_blank');
     });
 
     it('opens Donate URL via snapFrameAPI when available', () => {
