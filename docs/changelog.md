@@ -2,7 +2,20 @@
 
 Canonical URL: https://www.achu.app/changelog
 
-Every achu release, newest first. Latest release: **v26.12.00** (December 16, 2026). Downloads: https://github.com/QAInsights/achu/releases
+Every achu release, newest first. Latest release: **v26.12.01** (December 18, 2026). Downloads: https://github.com/QAInsights/achu/releases
+
+## v26.12.01 (December 18, 2026)
+
+**New**
+
+- Favorite platform presets in the preset dropdown ([#43](https://github.com/QAInsights/achu/pull/43))
+- Add What's new link to Help dialog ([#45](https://github.com/QAInsights/achu/pull/45))
+
+**Fixed**
+
+- Define icon size, spin and accent utility classes ([#44](https://github.com/QAInsights/achu/pull/44))
+
+Release notes and downloads: https://github.com/QAInsights/achu/releases/tag/v26.12.01
 
 ## v26.12.00 (December 16, 2026)
 
