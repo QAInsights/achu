@@ -37,3 +37,13 @@ export function isGallerySourceFile(filename: string): boolean {
 export function isGalleryProjectFile(filename: string): boolean {
   return filename.endsWith(ACHU_PROJECT_EXT);
 }
+
+const UNSAFE_FILENAME_CHARS = /[<>:"/\\|?*\u0000-\u001f]/g;
+
+/** Reduces a renderer-supplied name to a safe file stem: drops path components
+ *  and characters Windows/macOS reject, so it cannot steer a save dialog elsewhere. */
+export function toSafeExportStem(name: string | null | undefined, fallback = 'achu-export'): string {
+  const base = (name ?? '').split(/[/\\]/).pop() ?? '';
+  const stem = base.replace(UNSAFE_FILENAME_CHARS, '').slice(0, 100).trim().replace(/[. ]+$/, '');
+  return stem || fallback;
+}

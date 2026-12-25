@@ -6,6 +6,7 @@ import {
   getAchuProjectStem,
   isGalleryProjectFile,
   isGallerySourceFile,
+  toSafeExportStem,
 } from '../src/shared/galleryNaming';
 
 describe('galleryNaming', () => {
@@ -35,5 +36,38 @@ describe('galleryNaming', () => {
     expect(isGallerySourceFile('achu-2026-06-14-223900-123-source.png')).toBe(true);
     expect(isGallerySourceFile('achu-2026-06-14-223900-123.png')).toBe(false);
     expect(isGalleryProjectFile('achu-2026-06-14-223900-123.achu.json')).toBe(true);
+  });
+
+  describe('toSafeExportStem', () => {
+    it('keeps a plain document name', () => {
+      expect(toSafeExportStem('achu-2026-06-14-223900-123')).toBe('achu-2026-06-14-223900-123');
+    });
+
+    it('returns the fallback when empty or missing', () => {
+      expect(toSafeExportStem(undefined)).toBe('achu-export');
+      expect(toSafeExportStem(null)).toBe('achu-export');
+      expect(toSafeExportStem('')).toBe('achu-export');
+      expect(toSafeExportStem('   ')).toBe('achu-export');
+    });
+
+    it('drops path components so a hostile name cannot traverse', () => {
+      expect(toSafeExportStem('..\\..\\evil')).toBe('evil');
+      expect(toSafeExportStem('/etc/passwd')).toBe('passwd');
+      expect(toSafeExportStem('C:\\tmp\\shot')).toBe('shot');
+    });
+
+    it('strips characters Windows and macOS reject in filenames', () => {
+      expect(toSafeExportStem('shot?:*')).toBe('shot');
+      expect(toSafeExportStem('a<b>c|d"e')).toBe('abcde');
+    });
+
+    it('falls back when nothing survives sanitizing', () => {
+      expect(toSafeExportStem('???')).toBe('achu-export');
+      expect(toSafeExportStem('...')).toBe('achu-export');
+    });
+
+    it('caps the stem length', () => {
+      expect(toSafeExportStem('x'.repeat(500))).toHaveLength(100);
+    });
   });
 });

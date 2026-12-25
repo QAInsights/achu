@@ -86,6 +86,7 @@ describe('usePresets', () => {
     setRedactions?: React.Dispatch<React.SetStateAction<any[]>>;
     handlePasteImage?: (src: string) => void;
     notify?: (message: string, duration?: number) => void;
+    onNewDocument?: () => void;
   }) =>
     renderHook(() =>
       usePresets(
@@ -107,7 +108,8 @@ describe('usePresets', () => {
         mockSetLightRaysSourceX,
         mockSetLightRaysSourceY,
         overrides?.handlePasteImage,
-        overrides?.notify
+        overrides?.notify,
+        overrides?.onNewDocument
       )
     );
 
@@ -169,6 +171,30 @@ describe('usePresets', () => {
           result.current.onImageLoaded('test');
         });
       }).not.toThrow();
+    });
+
+    it('announces a new document when a source image loads', () => {
+      const onNewDocument = vi.fn();
+      const { result } = render({ onNewDocument });
+      act(() => {
+        result.current.onImageLoaded('test');
+      });
+      expect(onNewDocument).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not start a new document when pasting onto an existing canvas', async () => {
+      const mockReadClipboard = vi.fn().mockResolvedValue('data:image/png;base64,sticker');
+      vi.stubGlobal('snapFrameAPI', { readImageFromClipboard: mockReadClipboard });
+      const onNewDocument = vi.fn();
+      const handlePasteImage = vi.fn();
+
+      const { result } = render({ handlePasteImage, onNewDocument });
+      await act(async () => {
+        await result.current.pasteFromClipboard();
+      });
+
+      expect(handlePasteImage).toHaveBeenCalledWith('data:image/png;base64,sticker');
+      expect(onNewDocument).not.toHaveBeenCalled();
     });
 
     it('pushes history with cleared annotations and redactions', () => {

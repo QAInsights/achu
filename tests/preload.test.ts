@@ -97,6 +97,7 @@ describe('Preload Script', () => {
       type: 'png',
       quality: 90,
       compressionMode: undefined,
+      suggestedName: undefined,
     });
   });
 
@@ -108,6 +109,7 @@ describe('Preload Script', () => {
       type: 'jpeg',
       quality: 75,
       compressionMode: undefined,
+      suggestedName: undefined,
     });
   });
 
@@ -122,6 +124,18 @@ describe('Preload Script', () => {
     });
   });
 
+  it('saveFile forwards the suggested document name to ipcRenderer', () => {
+    const api = getApi();
+    api.saveFile('data:base64...', 'png', 90, 'balanced', 'achu-2026-12-25-143000-123');
+    expect(mockIpcRenderer.invoke).toHaveBeenCalledWith('file:save-dialog', {
+      base64Data: 'data:base64...',
+      type: 'png',
+      quality: 90,
+      compressionMode: 'balanced',
+      suggestedName: 'achu-2026-12-25-143000-123',
+    });
+  });
+
   it('saveFile calls ipcRenderer.invoke with webp format', () => {
     const api = getApi();
     api.saveFile('data:base64...', 'webp', 85);
@@ -130,6 +144,7 @@ describe('Preload Script', () => {
       type: 'webp',
       quality: 85,
       compressionMode: undefined,
+      suggestedName: undefined,
     });
   });
 

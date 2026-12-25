@@ -15,7 +15,10 @@ vi.mock('../src/renderer/hooks/useHistory', () => ({
 }));
 
 vi.mock('../src/renderer/hooks/usePresets', () => ({
-  usePresets: () => mockUsePresets,
+  usePresets: (...args: unknown[]) => {
+    mockUsePresetsArgs.push(args);
+    return mockUsePresets;
+  },
 }));
 
 vi.mock('../src/renderer/hooks/useExport', () => ({
@@ -43,8 +46,11 @@ vi.mock('../src/renderer/utils/privacyGuardUtils', () => ({
 let mockUseHistory: any;
 let mockUsePresets: any;
 let mockUseExport: any;
+// Arguments of the latest usePresets() call, so tests can reach the callbacks AppContext hands it.
+let mockUsePresetsArgs: unknown[][] = [];
 
 beforeEach(() => {
+  mockUsePresetsArgs = [];
   mockUseHistory = {
     history: [], setHistory: vi.fn(),
     historyIndex: -1, setHistoryIndex: vi.fn(),
@@ -635,6 +641,35 @@ describe('AppContext', () => {
       await new Promise(resolve => setTimeout(resolve, 20));
 
       expect(mockUsePresets.onImageLoaded).toHaveBeenCalledWith('data:image/png;base64,pastedimage');
+    });
+
+    it('mints a fresh document name each time a new image loads', async () => {
+      let context: any;
+      function Consumer() {
+        context = useAppContext();
+        return <div>test</div>;
+      }
+
+      render(
+        <AppProvider>
+          <Consumer />
+        </AppProvider>
+      );
+
+      const args = mockUsePresetsArgs.at(-1) ?? [];
+      const onNewDocument = args[args.length - 1] as (() => void) | undefined;
+      expect(typeof onNewDocument).toBe('function');
+
+      expect(context.documentName).toBeNull();
+      act(() => { onNewDocument!(); });
+      const firstName = context.documentName as string;
+      expect(firstName).toMatch(/^achu-\d{4}-\d{2}-\d{2}-\d{6}-\d{3}$/);
+
+      // Two images never load in the same millisecond; keep the minted names distinct
+      await new Promise((resolve) => setTimeout(resolve, 3));
+      act(() => { onNewDocument!(); });
+      expect(context.documentName).toMatch(/^achu-\d{4}-\d{2}-\d{2}-\d{6}-\d{3}$/);
+      expect(context.documentName).not.toBe(firstName);
     });
 
     it('pastes onto existing canvas when imageSrc is present', async () => {

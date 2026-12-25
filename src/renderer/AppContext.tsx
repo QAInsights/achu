@@ -297,7 +297,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     style.setBgGrain, style.setLightRaysStyle, style.setLightRaysOpacity,
     style.setLightRaysAngle, style.setLightRaysCount, style.setLightRaysSourceX, style.setLightRaysSourceY,
     (src) => handlePasteImageRef.current(src),
-    (m, d) => showToastRef.current(m, d)
+    (m, d) => showToastRef.current(m, d),
+    () => setDocumentName(buildAchuDocumentName())
   );
 
   const handlePasteImage = useCallback((dataUrl: string) => {
