@@ -36,17 +36,30 @@ export function getProjectBundlePaths(galleryDir: string, stem: string) {
   };
 }
 
-function removeStaleExports(galleryDir: string, stem: string, keepFilename: string): void {
-  const keepExt = path.extname(keepFilename).toLowerCase();
-  for (const ext of ['.png', '.jpg', '.jpeg', '.webp']) {
-    if (ext === keepExt) continue;
-    const candidate = path.join(galleryDir, `${stem}${ext}`);
-    if (!fs.existsSync(candidate)) continue;
-    try {
+/** Reads the export file the project's existing sidecar claims ownership of, if any. */
+function readOwnedExportFile(sidecarPath: string): string | null {
+  try {
+    if (!fs.existsSync(sidecarPath)) return null;
+    const project = JSON.parse(fs.readFileSync(sidecarPath, 'utf-8')) as GalleryProjectFile;
+    return project.exportFile || null;
+  } catch {
+    return null; // unreadable sidecar: never delete on doubt
+  }
+}
+
+/** Deletes the project's previous export after a format change. Only the file
+ *  recorded in the prior sidecar is removed — standalone exports that merely
+ *  share the stem are never touched. */
+function removeOwnedExport(galleryDir: string, priorExportFile: string | null, keepFilename: string): void {
+  if (!priorExportFile || priorExportFile === keepFilename) return;
+  const candidate = path.join(galleryDir, priorExportFile);
+  try {
+    validateGalleryPath(galleryDir, candidate);
+    if (fs.existsSync(candidate)) {
       fs.unlinkSync(candidate);
-    } catch {
-      // non-fatal
     }
+  } catch {
+    // non-fatal: losing a stale export is never worth failing the save over
   }
 }
 
@@ -61,6 +74,10 @@ export function writeGalleryProject(
     const stem = getAchuProjectStem(documentName);
     const { sidecar, source } = getProjectBundlePaths(galleryDir, stem);
     const { imageSrc: _omit, ...configWithoutImage } = projectConfig;
+
+    // Capture what this project previously owned BEFORE the sidecar is
+    // overwritten, so format-change cleanup targets exactly that file.
+    const priorExportFile = readOwnedExportFile(sidecar);
 
     let sourceFile: string | undefined;
     if (sourceImageSrc) {
@@ -84,7 +101,7 @@ export function writeGalleryProject(
     };
 
     fs.writeFileSync(sidecar, JSON.stringify(project, null, 2), 'utf-8');
-    removeStaleExports(galleryDir, stem, exportFilename);
+    removeOwnedExport(galleryDir, priorExportFile, exportFilename);
     return { success: true };
   } catch (err) {
     console.error('[writeGalleryProject] Error writing gallery project:', err);

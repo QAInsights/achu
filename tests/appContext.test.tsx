@@ -661,15 +661,47 @@ describe('AppContext', () => {
       expect(typeof onNewDocument).toBe('function');
 
       expect(context.documentName).toBeNull();
-      act(() => { onNewDocument!(); });
-      const firstName = context.documentName as string;
-      expect(firstName).toMatch(/^achu-\d{4}-\d{2}-\d{2}-\d{6}-\d{3}$/);
+      let firstMint: string | undefined;
+      act(() => { firstMint = onNewDocument!(); });
+      expect(firstMint).toMatch(/^achu-\d{4}-\d{2}-\d{2}-\d{6}-\d{3}$/);
+      expect(context.documentName).toBe(firstMint);
 
       // Two images never load in the same millisecond; keep the minted names distinct
       await new Promise((resolve) => setTimeout(resolve, 3));
-      act(() => { onNewDocument!(); });
-      expect(context.documentName).toMatch(/^achu-\d{4}-\d{2}-\d{2}-\d{6}-\d{3}$/);
-      expect(context.documentName).not.toBe(firstName);
+      let secondMint: string | undefined;
+      act(() => { secondMint = onNewDocument!(); });
+      expect(secondMint).toMatch(/^achu-\d{4}-\d{2}-\d{2}-\d{6}-\d{3}$/);
+      expect(secondMint).not.toBe(firstMint);
+      expect(context.documentName).toBe(secondMint);
+    });
+
+    it('restores the gallery document name when opening a gallery project', async () => {
+      vi.stubGlobal('snapFrameAPI', {
+        readGalleryProject: vi.fn().mockResolvedValue({
+          success: true,
+          data: { hasProject: true, documentName: 'achu-opened-123', config: {}, imageSrc: null },
+        }),
+        getSettings: vi.fn().mockResolvedValue({}),
+        saveSettings: vi.fn().mockResolvedValue(undefined),
+        onGlobalHotkeyTriggered: vi.fn(() => vi.fn()),
+      });
+
+      let context: any;
+      function Consumer() {
+        context = useAppContext();
+        return <div>test</div>;
+      }
+      render(
+        <AppProvider>
+          <Consumer />
+        </AppProvider>
+      );
+
+      await act(async () => {
+        await context.openGalleryImage({ path: '/gallery/achu-opened-123.png', name: 'achu-opened-123.png' });
+      });
+
+      expect(context.documentName).toBe('achu-opened-123');
     });
 
     it('pastes onto existing canvas when imageSrc is present', async () => {

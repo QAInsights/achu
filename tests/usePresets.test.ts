@@ -86,7 +86,7 @@ describe('usePresets', () => {
     setRedactions?: React.Dispatch<React.SetStateAction<any[]>>;
     handlePasteImage?: (src: string) => void;
     notify?: (message: string, duration?: number) => void;
-    onNewDocument?: () => void;
+    onNewDocument?: () => string;
   }) =>
     renderHook(() =>
       usePresets(
@@ -180,6 +180,17 @@ describe('usePresets', () => {
         result.current.onImageLoaded('test');
       });
       expect(onNewDocument).toHaveBeenCalledTimes(1);
+    });
+
+    it('records the minted document name on the import snapshot', () => {
+      const onNewDocument = vi.fn(() => 'achu-2026-12-25-101010-111');
+      const { result } = render({ onNewDocument });
+      act(() => {
+        result.current.onImageLoaded('test');
+      });
+      expect(mockPushHistory).toHaveBeenCalledWith(
+        expect.objectContaining({ imageSrc: 'test', documentName: 'achu-2026-12-25-101010-111' })
+      );
     });
 
     it('does not start a new document when pasting onto an existing canvas', async () => {
