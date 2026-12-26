@@ -463,7 +463,7 @@ describe('useExport', () => {
       await expect(result.current.triggerExport()).resolves.toBe('saved');
 
       expect(clickSpy).toHaveBeenCalled();
-      expect(mockLink.download).toContain('snapframe-export');
+      expect(mockLink.download).toBe('achu-2026-06-14-223900-123.png');
     });
 
     it('uses JPEG mime type when exportFormat is jpeg', async () => {
@@ -547,6 +547,26 @@ describe('useExport', () => {
       expect(call[1]).toBe('jpeg');
     });
 
+    it('suggests the document name so consecutive exports never collide', async () => {
+      stubCanvas('small');
+      const saveFileSpy = vi.fn().mockResolvedValue(true);
+      vi.stubGlobal('snapFrameAPI', { saveFile: saveFileSpy });
+
+      const { result } = renderHook(() =>
+        useExport(null, true, mockGetCurrentConfig, mockEnsureDocumentName, mockSetDocumentName)
+      );
+
+      await result.current.triggerExport();
+
+      expect(saveFileSpy).toHaveBeenCalledWith(
+        expect.any(String),
+        'png',
+        90,
+        'balanced',
+        'achu-2026-06-14-223900-123'
+      );
+    });
+
     it('calls snapFrameAPI.saveFile with correct args for WebP path', async () => {
       stubCanvas('small');
       const saveFileSpy = vi.fn().mockResolvedValue(true);
@@ -582,7 +602,7 @@ describe('useExport', () => {
 
       await result.current.triggerExport();
 
-      expect(saveFileSpy).toHaveBeenCalledWith(expect.any(String), 'png', 90, 'small');
+      expect(saveFileSpy).toHaveBeenCalledWith(expect.any(String), 'png', 90, 'small', 'achu-2026-06-14-223900-123');
     });
 
     it('shows the OG tip after the export success toast for files > 300KB', async () => {
@@ -668,7 +688,7 @@ describe('useExport', () => {
 
       await result.current.triggerExport();
 
-      expect(mockLink.download).toBe('snapframe-export.webp');
+      expect(mockLink.download).toBe('achu-2026-06-14-223900-123.webp');
       expect(mockLink.href).toBe('data:image/webp;base64,fake');
       expect(mockLink.click).toHaveBeenCalled();
 

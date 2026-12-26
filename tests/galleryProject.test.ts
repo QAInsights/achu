@@ -113,4 +113,65 @@ describe('galleryProject', () => {
     moveProjectBundleToTrash(GALLERY_DIR, `${GALLERY_DIR}/${STEM}.png`);
     expect(moveToTrash).toHaveBeenCalledTimes(3);
   });
+
+  describe('format-change cleanup', () => {
+    const sidecarFor = (exportFile: string) =>
+      JSON.stringify({
+        version: 1,
+        documentName: STEM,
+        exportFile,
+        sourceFile: `${STEM}-source.png`,
+        config: {},
+      });
+
+    it('deletes the previously owned export when the format changes', () => {
+      vi.mocked(mockFs.existsSync).mockImplementation((p) => {
+        const s = String(p);
+        if (s.endsWith('-source.png')) return false;
+        return s.endsWith('.achu.json') || s.endsWith('.png');
+      });
+      vi.mocked(mockFs.readFileSync).mockReturnValue(sidecarFor(`${STEM}.png`));
+
+      writeGalleryProject(GALLERY_DIR, STEM, `${STEM}.jpg`, { padding: 20 }, null);
+
+      expect(mockFs.unlinkSync).toHaveBeenCalledTimes(1);
+      expect(mockFs.unlinkSync).toHaveBeenCalledWith(path.join(GALLERY_DIR, `${STEM}.png`));
+    });
+
+    it('keeps the export file when the format is unchanged', () => {
+      vi.mocked(mockFs.existsSync).mockImplementation((p) => String(p).endsWith('.achu.json'));
+      vi.mocked(mockFs.readFileSync).mockReturnValue(sidecarFor(`${STEM}.jpg`));
+
+      writeGalleryProject(GALLERY_DIR, STEM, `${STEM}.jpg`, { padding: 20 }, null);
+
+      expect(mockFs.unlinkSync).not.toHaveBeenCalled();
+    });
+
+    it('never deletes a standalone export that the sidecar does not own', () => {
+      // No sidecar exists: a prior standalone export sharing the stem must survive
+      vi.mocked(mockFs.existsSync).mockImplementation((p) => {
+        const s = String(p);
+        if (s.endsWith('-source.png')) return false;
+        return s.endsWith('.png');
+      });
+      vi.mocked(mockFs.readFileSync).mockReturnValue('{}');
+
+      writeGalleryProject(GALLERY_DIR, STEM, `${STEM}.jpg`, { padding: 20 }, null);
+
+      expect(mockFs.unlinkSync).not.toHaveBeenCalled();
+    });
+
+    it('skips cleanup when the recorded export escapes the gallery directory', () => {
+      vi.mocked(mockFs.existsSync).mockImplementation((p) => {
+        const s = String(p);
+        if (s.endsWith('-source.png')) return false;
+        return s.endsWith('.achu.json') || s.endsWith('evil.png');
+      });
+      vi.mocked(mockFs.readFileSync).mockReturnValue(sidecarFor('../../evil.png'));
+
+      writeGalleryProject(GALLERY_DIR, STEM, `${STEM}.jpg`, { padding: 20 }, null);
+
+      expect(mockFs.unlinkSync).not.toHaveBeenCalled();
+    });
+  });
 });

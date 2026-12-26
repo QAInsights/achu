@@ -198,6 +198,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     style.setShaderParams(config.shaderParams ?? DEFAULT_STATIC_MESH_PARAMS);
     style.setNoImageMode(config.noImage ?? false);
     if (config.imageSrc !== undefined) setImageSrc(config.imageSrc ?? null);
+    if (config.documentName !== undefined) setDocumentName(config.documentName);
 
     issueAgent.setIssuePayload(config.issuePayload ?? null);
     issueAgent.setHighlightedComponents(config.issuePayload?.components ?? []);
@@ -297,7 +298,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     style.setBgGrain, style.setLightRaysStyle, style.setLightRaysOpacity,
     style.setLightRaysAngle, style.setLightRaysCount, style.setLightRaysSourceX, style.setLightRaysSourceY,
     (src) => handlePasteImageRef.current(src),
-    (m, d) => showToastRef.current(m, d)
+    (m, d) => showToastRef.current(m, d),
+    () => {
+      const name = buildAchuDocumentName();
+      setDocumentName(name);
+      return name;
+    }
   );
 
   const handlePasteImage = useCallback((dataUrl: string) => {
@@ -583,6 +589,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     const commitGalleryConfig = (config: RenderConfig, name: string | null) => {
       const snapshot = JSON.parse(JSON.stringify(config)) as RenderConfig;
+      if (name) snapshot.documentName = name;
       applyConfig(snapshot);
       setDocumentName(name);
       setHistory([snapshot]);

@@ -15,7 +15,10 @@ vi.mock('../src/renderer/hooks/useHistory', () => ({
 }));
 
 vi.mock('../src/renderer/hooks/usePresets', () => ({
-  usePresets: () => mockUsePresets,
+  usePresets: (...args: unknown[]) => {
+    mockUsePresetsArgs.push(args);
+    return mockUsePresets;
+  },
 }));
 
 vi.mock('../src/renderer/hooks/useExport', () => ({
@@ -43,8 +46,11 @@ vi.mock('../src/renderer/utils/privacyGuardUtils', () => ({
 let mockUseHistory: any;
 let mockUsePresets: any;
 let mockUseExport: any;
+// Arguments of the latest usePresets() call, so tests can reach the callbacks AppContext hands it.
+let mockUsePresetsArgs: unknown[][] = [];
 
 beforeEach(() => {
+  mockUsePresetsArgs = [];
   mockUseHistory = {
     history: [], setHistory: vi.fn(),
     historyIndex: -1, setHistoryIndex: vi.fn(),
@@ -635,6 +641,67 @@ describe('AppContext', () => {
       await new Promise(resolve => setTimeout(resolve, 20));
 
       expect(mockUsePresets.onImageLoaded).toHaveBeenCalledWith('data:image/png;base64,pastedimage');
+    });
+
+    it('mints a fresh document name each time a new image loads', async () => {
+      let context: any;
+      function Consumer() {
+        context = useAppContext();
+        return <div>test</div>;
+      }
+
+      render(
+        <AppProvider>
+          <Consumer />
+        </AppProvider>
+      );
+
+      const args = mockUsePresetsArgs.at(-1) ?? [];
+      const onNewDocument = args[args.length - 1] as (() => void) | undefined;
+      expect(typeof onNewDocument).toBe('function');
+
+      expect(context.documentName).toBeNull();
+      let firstMint: string | undefined;
+      act(() => { firstMint = onNewDocument!(); });
+      expect(firstMint).toMatch(/^achu-\d{4}-\d{2}-\d{2}-\d{6}-\d{3}$/);
+      expect(context.documentName).toBe(firstMint);
+
+      // Two images never load in the same millisecond; keep the minted names distinct
+      await new Promise((resolve) => setTimeout(resolve, 3));
+      let secondMint: string | undefined;
+      act(() => { secondMint = onNewDocument!(); });
+      expect(secondMint).toMatch(/^achu-\d{4}-\d{2}-\d{2}-\d{6}-\d{3}$/);
+      expect(secondMint).not.toBe(firstMint);
+      expect(context.documentName).toBe(secondMint);
+    });
+
+    it('restores the gallery document name when opening a gallery project', async () => {
+      vi.stubGlobal('snapFrameAPI', {
+        readGalleryProject: vi.fn().mockResolvedValue({
+          success: true,
+          data: { hasProject: true, documentName: 'achu-opened-123', config: {}, imageSrc: null },
+        }),
+        getSettings: vi.fn().mockResolvedValue({}),
+        saveSettings: vi.fn().mockResolvedValue(undefined),
+        onGlobalHotkeyTriggered: vi.fn(() => vi.fn()),
+      });
+
+      let context: any;
+      function Consumer() {
+        context = useAppContext();
+        return <div>test</div>;
+      }
+      render(
+        <AppProvider>
+          <Consumer />
+        </AppProvider>
+      );
+
+      await act(async () => {
+        await context.openGalleryImage({ path: '/gallery/achu-opened-123.png', name: 'achu-opened-123.png' });
+      });
+
+      expect(context.documentName).toBe('achu-opened-123');
     });
 
     it('pastes onto existing canvas when imageSrc is present', async () => {

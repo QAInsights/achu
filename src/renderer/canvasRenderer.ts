@@ -161,6 +161,9 @@ export interface RenderConfig {
   highlightedComponents?: string[];
   ocrWords?: any[];
   exportFormat?: 'png' | 'jpeg' | 'webp';
+  /** Document identity carried only on history snapshots that change documents
+   *  (new image import, gallery open) so undo/redo restores the matching name. */
+  documentName?: string;
   jpegQuality?: number;
   sidebarPosition?: 'left' | 'right';
   bgGrain?: number;

@@ -203,15 +203,16 @@ export function useExport(
           const composed = buildBeforeAfterCanvas(img, () => resolve('cancelled'));
           if (!composed) return;
           const base64Data = composed.toDataURL('image/png');
+          const docName = ensureDocumentName();
           if (window.snapFrameAPI) {
-            const saved = await window.snapFrameAPI.saveFile(base64Data, 'png', 100, 'original');
+            const saved = await window.snapFrameAPI.saveFile(base64Data, 'png', 100, 'original', `${docName}-before-after`);
             if (!saved) {
               resolve('cancelled');
               return;
             }
           } else {
             const link = document.createElement('a');
-            link.download = 'achu-before-after.png';
+            link.download = `${docName}-before-after.png`;
             link.href = base64Data;
             link.click();
           }
@@ -344,8 +345,9 @@ export function useExport(
           const isOgPreset = selectedPreset && (selectedPreset.includes('OG') || selectedPreset.includes('Link'));
           const suffix = (isOgPreset && sizeInKb > 300) ? 'Tip: Keep Open Graph images under 300KB for best link preview performance.' : '';
 
+          const docName = ensureDocumentName();
           if (window.snapFrameAPI) {
-            const saved = await window.snapFrameAPI.saveFile(base64Data, exportFormat, jpegQuality, compressionMode);
+            const saved = await window.snapFrameAPI.saveFile(base64Data, exportFormat, jpegQuality, compressionMode, docName);
             if (!saved) {
               resolve('cancelled');
               return;
@@ -353,7 +355,7 @@ export function useExport(
           } else {
             const link = document.createElement('a');
             const ext = exportFormat === 'jpeg' ? 'jpg' : exportFormat === 'webp' ? 'webp' : 'png';
-            link.download = `snapframe-export.${ext}`;
+            link.download = `${docName}.${ext}`;
             link.href = base64Data;
             link.click();
           }

@@ -333,6 +333,47 @@ describe('registerIpcHandlers', () => {
       const result = await handler({}, { base64Data: 'data:image/webp;base64,abc', type: 'webp', quality: 85 });
       expect(result).toBe(true);
     });
+
+    it('suggests the document name as the default file name', async () => {
+      mockShowSaveDialog.mockResolvedValue({ canceled: true, filePath: '' });
+      const handler = getHandler('file:save-dialog');
+      await handler({}, {
+        base64Data: 'data:image/jpeg;base64,abc',
+        type: 'jpeg',
+        quality: 80,
+        compressionMode: 'balanced',
+        suggestedName: 'achu-2026-12-25-143000-123',
+      });
+      expect(mockShowSaveDialog).toHaveBeenCalledWith(
+        mockMainWindow,
+        expect.objectContaining({ defaultPath: 'achu-2026-12-25-143000-123.jpg' })
+      );
+    });
+
+    it('keeps the legacy default name when no document name is suggested', async () => {
+      mockShowSaveDialog.mockResolvedValue({ canceled: true, filePath: '' });
+      const handler = getHandler('file:save-dialog');
+      await handler({}, { base64Data: 'data:image/png;base64,abc', type: 'png', quality: 90 });
+      expect(mockShowSaveDialog).toHaveBeenCalledWith(
+        mockMainWindow,
+        expect.objectContaining({ defaultPath: 'achu-export.png' })
+      );
+    });
+
+    it('reduces an unsafe suggested name to a plain file stem', async () => {
+      mockShowSaveDialog.mockResolvedValue({ canceled: true, filePath: '' });
+      const handler = getHandler('file:save-dialog');
+      await handler({}, {
+        base64Data: 'data:image/png;base64,abc',
+        type: 'png',
+        quality: 90,
+        suggestedName: '..\\..\\escape?:shot*',
+      });
+      expect(mockShowSaveDialog).toHaveBeenCalledWith(
+        mockMainWindow,
+        expect.objectContaining({ defaultPath: 'escapeshot.png' })
+      );
+    });
   });
 
   describe('clipboard:copy-image', () => {

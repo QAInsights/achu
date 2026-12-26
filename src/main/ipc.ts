@@ -5,6 +5,7 @@ import { loadSettings, saveSettings } from './settings';
 import { triggerOSScreenCapture, setIgnoreNextClipboardImage, updateCaptureConfigurations } from './capture';
 import { compressImageBuffer, decodeImageDataUrl, CompressionMode } from './imageCompression';
 import { recordFeature, setTelemetryEnabled } from './telemetry';
+import { toSafeExportStem } from '../shared/galleryNaming';
 
 export function registerIpcHandlers(getMainWindow: () => BrowserWindow | null) {
   // Theme Changed
@@ -191,14 +192,15 @@ export function registerIpcHandlers(getMainWindow: () => BrowserWindow | null) {
     return `data:${mimeType};base64,${fileBuffer.toString('base64')}`;
   });
 
-  ipcMain.handle('file:save-dialog', async (_event, { base64Data, type, quality, compressionMode }) => {
+  ipcMain.handle('file:save-dialog', async (_event, { base64Data, type, quality, compressionMode, suggestedName }) => {
     const mainWindow = getMainWindow();
     if (!mainWindow) return false;
 
     const ext = type === 'jpeg' ? 'jpg' : type === 'webp' ? 'webp' : 'png';
     const result = await dialog.showSaveDialog(mainWindow, {
       title: 'Export Beautified Screenshot',
-      defaultPath: `achu-export.${ext}`,
+      // Each document suggests its own name so a new screenshot never lands on the previous export's path.
+      defaultPath: `${toSafeExportStem(suggestedName)}.${ext}`,
       filters: [
         { name: type === 'jpeg' ? 'JPEG Image' : type === 'webp' ? 'WebP Image' : 'PNG Image', extensions: [ext] }
       ]

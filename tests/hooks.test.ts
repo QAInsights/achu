@@ -596,7 +596,7 @@ describe('useExport', () => {
       result.current.triggerExport();
     });
 
-    expect(mockSaveFile).toHaveBeenCalledWith(null, 'jpeg', 75, 'balanced');
+    expect(mockSaveFile).toHaveBeenCalledWith(null, 'jpeg', 75, 'balanced', 'achu-2026-06-14-223900-123');
   });
 
   it('exports WebP with correct quality', () => {
@@ -619,7 +619,7 @@ describe('useExport', () => {
       result.current.triggerExport();
     });
 
-    expect(mockSaveFile).toHaveBeenCalledWith(null, 'webp', 80, 'balanced');
+    expect(mockSaveFile).toHaveBeenCalledWith(null, 'webp', 80, 'balanced', 'achu-2026-06-14-223900-123');
   });
 
   it('copies to clipboard with snapFrameAPI', async () => {
@@ -712,7 +712,7 @@ describe('useExport', () => {
       result.current.triggerExport();
     });
 
-    expect(mockAnchor.download).toBe('snapframe-export.png');
+    expect(mockAnchor.download).toBe('achu-2026-06-14-223900-123.png');
     expect(mockAnchor.href).toBe('data:image/png;base64,fake');
     expect(mockClick).toHaveBeenCalled();
 

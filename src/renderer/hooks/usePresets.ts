@@ -21,13 +21,18 @@ export function usePresets(
   setLightRaysSourceX?: React.Dispatch<React.SetStateAction<number>>,
   setLightRaysSourceY?: React.Dispatch<React.SetStateAction<number>>,
   handlePasteImage?: (src: string) => void,
-  notify?: (message: string, duration?: number) => void
+  notify?: (message: string, duration?: number) => void,
+  /** Mints the identity for the new document and returns it. */
+  onNewDocument?: () => string
 ) {
   const [customPresets, setCustomPresets] = useState<any[]>([]);
   const [newPresetName, setNewPresetName] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const onImageLoaded = (src: string) => {
+    // A new source image is a new document: mint a fresh name and record it on
+    // the snapshot so undo/redo can always pair the image with its project.
+    const documentName = onNewDocument?.();
     setImageSrc(src);
     setNoImageMode(false);
     setAnnotations([]);
@@ -38,6 +43,7 @@ export function usePresets(
       annotations: [],
       redactions: [],
       noImage: false,
+      ...(documentName ? { documentName } : {}),
     });
   };
 
