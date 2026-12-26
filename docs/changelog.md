@@ -2,7 +2,15 @@
 
 Canonical URL: https://www.achu.app/changelog
 
-Every achu release, newest first. Latest release: **v26.12.01** (December 18, 2026). Downloads: https://github.com/QAInsights/achu/releases
+Every achu release, newest first. Latest release: **v26.12.02** (December 26, 2026). Downloads: https://github.com/QAInsights/achu/releases
+
+## v26.12.02 (December 26, 2026)
+
+**Fixed**
+
+- Suggest per-document filename so exports never overwrite ([#46](https://github.com/QAInsights/achu/pull/46))
+
+Release notes and downloads: https://github.com/QAInsights/achu/releases/tag/v26.12.02
 
 ## v26.12.01 (December 18, 2026)
 
